@@ -19,16 +19,14 @@
         .brand-panel {
             background: linear-gradient(155deg, #12695F 0%, #0A3D38 100%);
         }
-        .brand-panel::before {
-            content: "";
-            position: absolute; inset: 0;
+        .brand-panel::before{
+            content:"";
+            position:absolute; inset:0;
             background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.10) 1px, transparent 0);
             background-size: 20px 20px;
-            opacity: .5;
+            opacity:.5;
         }
-        @media (max-width: 359px) {
-            .responsive-login-panel { padding: 1.25rem !important; }
-        }
+        @media (max-width:359px){ .responsive-login-panel{padding:1.25rem!important} }
     </style>
 </head>
 <body class="bg-[#F5F7F6] font-sans">
@@ -39,41 +37,41 @@
     </button>
 
     <div class="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6">
-        <div class="w-full max-w-3xl max-h-[calc(100dvh-2rem)] bg-white rounded-3xl shadow-xl overflow-y-auto overflow-x-hidden grid md:grid-cols-2 ring-1 ring-slate-900/5">
-            <div class="brand-panel relative hidden md:flex flex-col justify-between p-8 text-white">
-                <img src="icon.png" alt="Logo YPP DQH" class="w-14 h-14 rounded-2xl shadow-md relative">
+        <div class="w-full max-w-3xl max-h-[calc(100dvh-2rem)] bg-white rounded-3xl shadow-xl overflow-y-auto overflow-x-hidden grid md:grid-cols-2">
+<div class="brand-panel relative hidden md:flex flex-col justify-between p-8 text-white">
+                <img src="icon.png" alt="" class="w-14 h-14 rounded-2xl shadow-md relative">
                 <div class="relative">
                     <h2 class="font-display text-2xl font-semibold leading-snug">YPP<br>DQH</h2>
-                    <p class="text-sm text-white/75 mt-3 max-w-xs">DARUL QUR'AN WAL HADIST &mdash; AL-IDRISY</p>
+                    <p class="text-sm text-white/70 mt-3 max-w-xs">DARUL QUR'AN WAL HADIST &mdash; AL-IDRISY</p>
                 </div>
-                <p class="text-xs text-white/60 relative">Khusus untuk admin yang berwenang.</p>
+                <p class="text-xs text-white/50 relative">Khusus untuk admin yang berwenang.</p>
             </div>
-            <div class="responsive-login-panel p-6 sm:p-10 flex flex-col justify-center">
-                <img src="icon.png" alt="Logo YPP DQH" class="w-11 h-11 rounded-xl shadow-sm mb-4 md:hidden">
+<div class="responsive-login-panel p-6 sm:p-10 flex flex-col justify-center">
+                <img src="icon.png" alt="" class="w-11 h-11 rounded-xl shadow-sm mb-4 md:hidden">
                 <h1 class="font-display text-2xl font-semibold text-[#0B4A43] mb-1">Masuk Admin</h1>
                 <p class="text-sm text-slate-500 mb-5">Masuk untuk mengelola data bulanan santri.</p>
 
                 <form id="loginForm" class="space-y-4">
                     <div>
-                        <label for="email" class="block text-slate-700 font-medium mb-1 text-sm">Email</label>
+                        <label class="block text-slate-700 font-medium mb-1 text-sm">Email</label>
                         <input type="email" id="email" required autocomplete="username"
                             class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="admin@contoh.com">
                     </div>
                     <div>
-                        <label for="password" class="block text-slate-700 font-medium mb-1 text-sm">Kata Sandi</label>
+                        <label class="block text-slate-700 font-medium mb-1 text-sm">Kata Sandi</label>
                         <div class="relative">
                             <input type="password" id="password" required autocomplete="current-password"
                                 class="w-full border border-slate-200 bg-slate-50 rounded-xl pl-3.5 pr-11 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="••••••••">
                             <button type="button" id="togglePassword" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi" aria-pressed="false" aria-controls="password"
                                 class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slate-400 hover:text-slate-600 transition rounded-r-xl">
-                                <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+<svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+<svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                             </button>
                         </div>
                     </div>
-                    <p id="errorMsg" class="text-sm text-rose-600 hidden" role="alert"></p>
+                    <p id="errorMsg" class="text-sm text-rose-600 hidden"></p>
                     <button type="submit" id="loginBtn"
-                        class="w-full bg-[#0E5C52] text-white font-semibold py-2.5 rounded-xl shadow-sm hover:shadow-md hover:bg-[#0B4A43] active:scale-[0.99] transition-all disabled:opacity-60">Masuk</button>
+                        class="w-full bg-[#0E5C52] text-white font-semibold py-2.5 rounded-xl shadow-sm hover:shadow-md hover:bg-[#0B4A43] active:scale-[0.99] transition-all">Masuk</button>
                 </form>
 
                 <p class="text-center text-xs text-slate-400 mt-5">
@@ -127,7 +125,7 @@
             btn.disabled = true;
             btn.textContent = 'Memproses...';
 
-            const email = document.getElementById('email').value.trim();
+            const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
 
             const { error } = await _supabase.auth.signInWithPassword({ email, password });
