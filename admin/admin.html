@@ -15,7 +15,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        :root{ --brand:#0E5C52; --brand-dark:#0B4A43; --brand-tint:#12695F; --gold:#C08A28; --gold-light:#E4B94C; }
+        :root {
+            --brand: #0E5C52;
+            --brand-dark: #0B4A43;
+            --brand-tint: #12695F;
+            --gold: #C08A28;
+            --gold-light: #E4B94C;
+        }
         #filterToggleBtn {
             width: auto !important;
             max-width: none !important;
@@ -24,31 +30,41 @@
         .search-control {
             flex: 1 1 auto;
         }
-        body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #F5F7F6; }
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: #F5F7F6;
+            min-height: 100dvh;
+            -webkit-text-size-adjust: 100%;
+        }
         .font-display { font-family: 'Fraunces', Georgia, serif; }
-        .brand-topbar { height: 4px; background: linear-gradient(90deg, var(--gold-light), var(--brand-tint) 55%, var(--brand-dark)); }
+        .brand-topbar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-light), var(--brand-tint) 55%, var(--brand-dark));
+        }
         .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
         .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        @keyframes toast-in { from { opacity: 0; transform: translateY(-8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        @keyframes toast-in {
+            from { opacity: 0; transform: translateY(-8px) scale(.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
         .toast-anim { animation: toast-in .25s ease-out; }
-        @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        @keyframes modal-in {
+            from { opacity: 0; transform: translateY(12px) scale(.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
         .modal-anim { animation: modal-in .2s ease-out; }
 
-        html, body {
+        html, body, #app {
             width: 100%;
             max-width: 100%;
             min-width: 0;
             overflow-x: hidden;
         }
 
-        #app {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-        }
-
         .page-container {
-            width: 100%;
+            width: min(100%, 80rem);
             max-width: 80rem;
             margin-inline: auto;
         }
@@ -58,422 +74,111 @@
             grid-template-columns: minmax(0, 1fr);
         }
 
-
         input, select, textarea, button {
             max-width: 100%;
         }
-
         input, select, textarea {
             min-width: 0;
         }
-
-        .responsive-control {
-            min-width: 0;
-            max-width: 100%;
+        textarea {
+            resize: vertical;
         }
 
-        .responsive-control > input,
-        .responsive-control > select,
-        .responsive-control > textarea {
-            min-width: 0;
-            max-width: 100%;
+        @media (min-width: 360px) and (max-width: 479px) {
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stats-grid > :last-child { grid-column: 1 / -1; }
         }
 
-        @media (min-width: 480px) {
-            .stats-grid {
+        @media (min-width: 480px) and (max-width: 767px) {
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .mobile-filter-actions {
+                display: grid !important;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100% !important;
+            }
+            .mobile-filter-actions > *,
+            .mobile-filter-actions button {
+                width: 100% !important;
+                min-width: 0;
+            }
+            .mobile-filter-actions .search-control {
+                grid-column: 1 / -1;
             }
         }
 
         @media (min-width: 1024px) {
-            .stats-grid {
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-            }
+            .stats-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         }
 
         @media (max-width: 639px) {
-            .mobile-header-inner {
-                padding-top: .75rem;
-                padding-bottom: .75rem;
-            }
-
-            .mobile-brand {
-                flex: 1 1 auto;
-                min-width: 0;
-            }
-
-            .mobile-header-actions {
-                flex: 0 0 auto;
-                gap: .5rem;
-            }
-
+            .mobile-header-inner { padding: .7rem .75rem; gap: .625rem; }
+            .mobile-brand { gap: .625rem; min-width: 0; overflow: hidden; }
+            .mobile-brand img { width: 2.25rem; height: 2.25rem; border-radius: .75rem; }
+            .mobile-brand h1 { font-size: .9rem; line-height: 1.25rem; overflow-wrap: anywhere; }
+            .mobile-header-actions { gap: .4rem; flex: 0 0 auto; }
             .mobile-header-actions > button,
             .mobile-header-actions > a {
-                width: 2.25rem;
-                min-width: 2.25rem;
-                height: 2.25rem;
+                width: 2.35rem;
+                min-width: 2.35rem;
+                height: 2.35rem;
                 padding: 0;
+                border-radius: .875rem;
             }
-
             .mobile-header-actions > button svg,
-            .mobile-header-actions > a svg {
-                width: 1.125rem;
-                height: 1.125rem;
-            }
-
-            .mobile-main {
-                padding: .75rem;
-            }
-
-            .mobile-card {
-                padding: 1rem;
-            }
-
-            .mobile-section-title {
-                min-width: 0;
-            }
-
-            .mobile-section-title h2 {
-                min-width: 0;
-                overflow-wrap: anywhere;
-            }
-
-            .mobile-import-row {
-                width: 100%;
-            }
-
+            .mobile-header-actions > a svg { width: 1.15rem; height: 1.15rem; }
+            .mobile-main { padding: .75rem; gap: 1rem; }
+            .mobile-card,
+            .mobile-main > .bg-white { border-radius: 1rem; }
+            .mobile-card { padding: 1rem; }
+            .mobile-section-title h2 { font-size: 1rem; line-height: 1.35rem; overflow-wrap: anywhere; }
             .mobile-import-row input[type="file"] {
+                display: block;
                 width: 100%;
                 min-width: 0;
                 max-width: 100%;
+                overflow: hidden;
+                font-size: .75rem;
             }
-
+            .mobile-import-row button { width: 100%; justify-content: center; }
             .mobile-filter-actions {
-                width: 100%;
+                display: grid !important;
+                grid-template-columns: 1fr;
+                width: 100% !important;
             }
-
-            .mobile-filter-actions > * {
-                width: 100%;
-                min-width: 0;
-                max-width: 100%;
-            }
-
-            .mobile-filter-actions .search-control {
-                width: 100%;
-            }
-
+            .mobile-filter-actions > *,
+            .mobile-filter-actions .search-control,
             .mobile-filter-actions button {
-                width: 100%;
-            }
-
-            .responsive-data-cards {
-                width: 100%;
-                min-width: 0;
-            }
-
-            .responsive-data-cards > * {
+                width: 100% !important;
                 min-width: 0;
                 max-width: 100%;
+            }
+            .mobile-filter-actions select,
+            .mobile-filter-actions input,
+            .mobile-filter-actions button { min-height: 2.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
-
-<style>
-    html, body {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        overflow-x: hidden;
-    }
-
-    body {
-        min-height: 100dvh;
-        -webkit-text-size-adjust: 100%;
-    }
-
-    #app {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-    }
-
-    .page-container {
-        width: min(100%, 80rem);
-        max-width: 80rem;
-        margin-inline: auto;
-    }
-
-    .mobile-header-inner,
-    .mobile-main,
-    .mobile-card,
-    .mobile-section-title,
-    .responsive-data-cards,
-    .responsive-data-table,
-    .mobile-filter-actions,
-    .mobile-import-row {
-        min-width: 0;
-    }
-
-    .mobile-brand {
-        min-width: 0;
-        overflow: hidden;
-    }
-
-    .mobile-brand > div {
-        min-width: 0;
-        overflow: hidden;
-    }
-
-    .mobile-brand h1,
-    .mobile-brand p,
-    .mobile-section-title h2 {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .mobile-header-actions {
-        flex: 0 0 auto;
-        min-width: max-content;
-    }
-
-    .mobile-header-actions > button,
-    .mobile-header-actions > a {
-        flex: 0 0 auto;
-    }
-
-    input, select, textarea, button {
-        max-width: 100%;
-    }
-
-    input, select, textarea {
-        min-width: 0;
-    }
-
-    textarea {
-        resize: vertical;
-    }
-
-    .responsive-data-table {
-        max-width: 100%;
-        min-width: 0;
-    }
-
-    .responsive-data-cards > * {
-        min-width: 0;
-        max-width: 100%;
-        overflow: hidden;
-    }
-
-    .responsive-data-cards button,
-    .responsive-data-cards a {
-        min-width: 0;
-    }
-
-    @media (max-width: 639px) {
-        .mobile-header-inner {
-            padding-top: .7rem;
-            padding-bottom: .7rem;
-            gap: .625rem;
-        }
-
-        .mobile-brand {
-            gap: .625rem;
-        }
-
-        .mobile-brand img {
-            width: 2.25rem;
-            height: 2.25rem;
-            border-radius: .75rem;
-        }
-
-        .mobile-brand h1 {
-            font-size: .9rem;
-            line-height: 1.25rem;
-        }
-
-        .mobile-header-actions {
-            gap: .4rem;
-        }
-
-        .mobile-header-actions > button,
-        .mobile-header-actions > a {
-            width: 2.5rem;
-            min-width: 2.5rem;
-            height: 2.5rem;
-            border-radius: .875rem;
-        }
-
-        .mobile-header-actions > button svg,
-        .mobile-header-actions > a svg {
-            width: 1.15rem;
-            height: 1.15rem;
-        }
-
-        .mobile-main {
-            padding: .75rem;
-            gap: 1rem;
-        }
-
-        .mobile-card,
-        .mobile-main > .bg-white {
-            border-radius: 1rem;
-        }
-
-        .mobile-section-title {
-            align-items: flex-start;
-        }
-
-        .mobile-section-title h2 {
-            font-size: 1rem;
-            line-height: 1.35rem;
-        }
-
-        .mobile-import-row {
-            align-items: stretch;
-        }
-
-        .mobile-import-row input[type="file"] {
-            display: block;
-            width: 100%;
-            min-width: 0;
-            max-width: 100%;
-            overflow: hidden;
-            font-size: .75rem;
-        }
-
-        .mobile-import-row button {
-            width: 100%;
-            justify-content: center;
-        }
-
-        .mobile-filter-actions {
-            display: grid !important;
-            grid-template-columns: 1fr;
-            width: 100% !important;
-        }
-
-        .mobile-filter-actions > *,
-        .mobile-filter-actions .search-control,
-        .mobile-filter-actions button {
-            width: 100% !important;
-            min-width: 0;
-            max-width: 100%;
-        }
-
-        .mobile-filter-actions select,
-        .mobile-filter-actions input,
-        .mobile-filter-actions button {
-            min-height: 2.5rem;
-        }
-
-        .responsive-data-cards {
-            width: 100%;
-        }
-
-        .responsive-data-cards > * {
-            width: 100%;
-        }
-    }
-
-    @media (min-width: 360px) and (max-width: 479px) {
-        .stats-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .stats-grid > :last-child {
-            grid-column: 1 / -1;
-        }
-    }
-
-    @media (min-width: 480px) and (max-width: 767px) {
-        .stats-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .stats-grid > :last-child {
-            grid-column: auto;
-        }
-    }
-
-    @media (min-width: 768px) and (max-width: 1023px) {
-        .stats-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .mobile-filter-actions {
-            display: grid !important;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            width: 100% !important;
-        }
-
-        .mobile-filter-actions .search-control {
-            width: 100%;
-        }
-
-        .mobile-filter-actions > *,
-        .mobile-filter-actions button {
-            width: 100% !important;
-            min-width: 0;
-        }
-
-        .mobile-filter-actions .search-control {
-            grid-column: 1 / -1;
-        }
-    }
-
-    @media (min-width: 1024px) {
-        .stats-grid {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 359px) {
-        .mobile-header-inner {
-            padding-inline: .625rem;
-        }
-
-        .mobile-header-actions {
-            gap: .3rem;
-        }
-
-        .mobile-header-actions > button,
-        .mobile-header-actions > a {
-            width: 2.3rem;
-            min-width: 2.3rem;
-            height: 2.3rem;
-            border-radius: .75rem;
-        }
-
-        .mobile-brand img {
-            width: 2.15rem;
-            height: 2.15rem;
-        }
-
-        .mobile-brand h1 {
-            font-size: .82rem;
-            line-height: 1.1rem;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            scroll-behavior: auto !important;
-            animation-duration: .01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: .01ms !important;
-        }
-    }
-</style>
-
 </head>
 <body class="bg-[#F5F7F6] min-h-screen text-slate-800">
     <div class="brand-topbar"></div>
 
     <div id="app" class="hidden">
-        <header class="bg-white border-b border-slate-200/70 sticky top-0 z-30">
+        <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30">
             <div class="page-container mobile-header-inner px-3 sm:px-6 py-4 flex items-center justify-between gap-3">
                 <div class="mobile-brand flex items-center gap-3 min-w-0">
-                    <img src="icon.png" alt="" class="w-10 h-10 shrink-0 rounded-xl shadow-sm ring-1 ring-black/5">
+                    <img src="icon.png" alt="Logo" class="w-10 h-10 shrink-0 rounded-xl shadow-sm ring-1 ring-black/5">
                     <div class="min-w-0">
                         <h1 class="font-display text-lg sm:text-xl font-semibold text-[#0B4A43] leading-tight truncate">Panel Admin &middot; Data Bulanan Santri</h1>
                         <p id="userEmail" class="text-xs text-slate-500 truncate"></p>
@@ -484,7 +189,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="theme-icon-moon w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                         <svg xmlns="http://www.w3.org/2000/svg" class="theme-icon-sun w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                     </button>
-                    <button id="openLogBtn" class="inline-flex items-center justify-center gap-1.5 bg-[#12695F]/10 text-[#0E5C52] px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-[#12695F]/20 transition">
+                    <button type="button" id="openLogBtn" class="inline-flex items-center justify-center gap-1.5 bg-[#12695F]/10 text-[#0E5C52] px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-[#12695F]/20 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                         <span class="hidden sm:inline">Riwayat Aktivitas</span>
                     </button>
@@ -492,7 +197,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg>
                         Lihat Data
                     </a>
-                    <button id="logoutBtn" class="inline-flex items-center justify-center gap-1.5 bg-rose-50 text-rose-600 px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-rose-100 transition">
+                    <button type="button" id="logoutBtn" class="inline-flex items-center justify-center gap-1.5 bg-rose-50 text-rose-600 px-3.5 py-2 rounded-xl text-sm font-medium hover:bg-rose-100 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                         <span class="hidden sm:inline">Keluar</span>
                     </button>
@@ -501,6 +206,7 @@
         </header>
 
         <div class="page-container mobile-main p-3 sm:p-6 space-y-6">
+            <!-- Statistik Ringkas -->
             <div class="stats-grid gap-3 sm:gap-4">
                 <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5 border-t-2 border-[#12695F]/40">
                     <p class="text-xs sm:text-sm text-slate-500 font-medium">Total Santri</p>
@@ -520,7 +226,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         <span id="statLunasYear" class="truncate"></span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        <select class="stat-period-sel absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Pilih bulan dan tahun"></select>
+                        <select class="stat-period-sel absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Pilih bulan dan tahun Lunas"></select>
                     </div>
                     <p id="statLunas" class="font-display text-2xl sm:text-3xl font-semibold text-emerald-600 mt-1">0</p>
                     <p id="statLunasSub" class="text-[11px] text-slate-400 mt-0.5"></p>
@@ -531,14 +237,16 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         <span id="statBelumLunasYear" class="truncate"></span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        <select class="stat-period-sel absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Pilih bulan dan tahun"></select>
+                        <select class="stat-period-sel absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Pilih bulan dan tahun Belum Lunas"></select>
                     </div>
                     <p id="statBelumLunas" class="font-display text-2xl sm:text-3xl font-semibold text-amber-600 mt-1">0</p>
                     <p id="statBelumLunasSub" class="text-[11px] text-slate-400 mt-0.5"></p>
                 </div>
             </div>
+
+            <!-- Rekap Pembayaran Mingguan / Periode -->
             <div class="mobile-card bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 overflow-hidden">
-                <button type="button" id="mingguIniToggle" class="w-full flex items-center gap-2 p-4 sm:p-5 text-left">
+                <button type="button" id="mingguIniToggle" aria-expanded="false" class="w-full flex items-center gap-2 p-4 sm:p-5 text-left hover:bg-slate-50/60 transition">
                     <div class="w-8 h-8 rounded-lg bg-[#12695F]/10 flex items-center justify-center text-[#0E5C52] shrink-0">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
                     </div>
@@ -549,7 +257,7 @@
                     </div>
                     <svg id="mingguIniChevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
-                <div id="mingguIniBody" class="hidden px-4 sm:px-5 pb-4 sm:pb-5 space-y-2">
+                <div id="mingguIniBody" class="hidden px-4 sm:px-5 pb-4 sm:pb-5 space-y-2 border-t border-slate-100 pt-3">
                     <div class="space-y-2.5 pb-1">
                         <div id="mingguPresetBtns" class="flex flex-wrap gap-1.5">
                             <button type="button" data-preset="hari" class="px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-600">Hari ini</button>
@@ -557,11 +265,11 @@
                             <button type="button" data-preset="lalu" class="px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-600">Minggu lalu</button>
                             <button type="button" data-preset="bulan" class="px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-600">Bulan ini</button>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="block text-[11px] text-slate-400">Dari tanggal
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <label class="block text-[11px] text-slate-500">Dari tanggal
                                 <input type="date" id="mingguFrom" class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-2.5 py-2 text-sm text-slate-700 outline-none focus:bg-white focus:ring-2 focus:ring-[#12695F]">
                             </label>
-                            <label class="block text-[11px] text-slate-400">Sampai tanggal
+                            <label class="block text-[11px] text-slate-500">Sampai tanggal
                                 <input type="date" id="mingguTo" class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-2.5 py-2 text-sm text-slate-700 outline-none focus:bg-white focus:ring-2 focus:ring-[#12695F]">
                             </label>
                         </div>
@@ -572,6 +280,8 @@
                     <p id="mingguIniEmpty" class="text-sm text-slate-400 text-center py-3 hidden">Belum ada pembayaran yang tercatat minggu ini.</p>
                 </div>
             </div>
+
+            <!-- Input Data Santri Baru -->
             <div class="mobile-card bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-5 sm:p-8">
                 <button type="button" data-collapse="form" aria-expanded="false" class="w-full flex items-center gap-2 text-left">
                     <div class="w-8 h-8 rounded-lg bg-[#12695F]/10 flex items-center justify-center text-[#0E5C52]">
@@ -581,54 +291,55 @@
                     <svg data-chevron xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0 ml-auto transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div data-collapse-body="form" class="hidden mt-5">
-                <p class="text-xs text-slate-400 -mt-3 mb-5"><span class="font-semibold text-slate-500">NIS</span> dan <span class="font-semibold text-slate-500">Nama</span> wajib diisi (NIS harus unik untuk membedakan santri dengan nama yang sama).</p>
-                <form id="santriForm" class="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:col-span-2 lg:order-1">
-                        <div>
-                            <label class="block text-slate-700 font-semibold mb-1.5 text-sm">NIS <span class="text-rose-500">*</span></label>
-                            <input type="text" id="nis" required class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="Contoh: 2024001">
+                    <p class="text-xs text-slate-400 -mt-3 mb-5"><span class="font-semibold text-slate-500">NIS</span> dan <span class="font-semibold text-slate-500">Nama</span> wajib diisi (NIS harus unik untuk membedakan santri dengan nama yang sama).</p>
+                    <form id="santriForm" class="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:col-span-2 lg:order-1">
+                            <div>
+                                <label class="block text-slate-700 font-semibold mb-1.5 text-sm">NIS <span class="text-rose-500">*</span></label>
+                                <input type="text" id="nis" required class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="Contoh: 2024001">
+                            </div>
+                            <div>
+                                <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Nama Santri <span class="text-rose-500">*</span></label>
+                                <input type="text" id="nama" required class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="Masukkan nama santri">
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Nama Santri <span class="text-rose-500">*</span></label>
-                            <input type="text" id="nama" required class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="Masukkan nama santri">
+
+                        <div class="lg:col-span-2 lg:order-3">
+                            <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Alamat <span class="font-normal text-slate-400">(opsional)</span></label>
+                            <textarea id="alamat" rows="2" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="Masukkan alamat"></textarea>
                         </div>
-                    </div>
 
-                    <div class="lg:col-span-2 lg:order-3">
-                        <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Alamat <span class="font-normal text-slate-400">(opsional)</span></label>
-                        <textarea id="alamat" rows="2" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="Masukkan alamat"></textarea>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:col-span-2 lg:order-2">
-                        <div>
-                            <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Masuk <span class="font-normal text-slate-400">(opsional)</span></label>
-                            <input type="date" id="tanggalMasuk" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:col-span-2 lg:order-2">
+                            <div>
+                                <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Masuk <span class="font-normal text-slate-400">(opsional)</span></label>
+                                <input type="date" id="tanggalMasuk" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Keluar <span class="font-normal text-slate-400">(opsional)</span></label>
+                                <input type="date" id="tahunKeluar" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Keluar <span class="font-normal text-slate-400">(opsional)</span></label>
-                            <input type="date" id="tahunKeluar" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+
+                        <div class="lg:col-span-1 lg:order-4">
+                            <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Keterangan <span class="font-normal text-slate-400">(opsional)</span></label>
+                            <textarea id="keterangan" rows="2" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="Catatan tambahan tentang santri"></textarea>
                         </div>
-                    </div>
 
-                    <div class="lg:col-span-1 lg:order-4">
-                        <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Keterangan <span class="font-normal text-slate-400">(opsional)</span></label>
-                        <textarea id="keterangan" rows="2" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition" placeholder="Catatan tambahan tentang santri"></textarea>
-                    </div>
+                        <div class="lg:col-span-1 lg:order-5">
+                            <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Status Aktif</label>
+                            <select id="aktif" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                                <option value="true" selected>Aktif</option>
+                                <option value="false">Tidak Aktif</option>
+                            </select>
+                        </div>
 
-                    <div class="lg:col-span-1 lg:order-5">
-                        <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Status Aktif</label>
-                        <select id="aktif" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
-                            <option value="true" selected>Aktif</option>
-                            <option value="false">Tidak Aktif</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" id="submitBtn" class="w-full lg:col-span-4 lg:order-6 lg:justify-self-start lg:w-64 bg-[#0E5C52] text-white font-semibold py-2.5 rounded-xl shadow-sm hover:shadow-md hover:bg-[#0B4A43] active:scale-[0.99] transition-all">Simpan Data Santri</button>
-                </form>
-            </div>
+                        <button type="submit" id="submitBtn" class="w-full lg:col-span-4 lg:order-6 lg:justify-self-start lg:w-64 bg-[#0E5C52] text-white font-semibold py-2.5 rounded-xl shadow-sm hover:shadow-md hover:bg-[#0B4A43] active:scale-[0.99] transition-all">Simpan Data Santri</button>
+                    </form>
                 </div>
+            </div>
 
-            <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-5 sm:p-6">
+            <!-- Import CSV / Excel -->
+            <div class="mobile-card bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-5 sm:p-6">
                 <button type="button" data-collapse="import" aria-expanded="false" class="w-full flex items-center gap-2 text-left">
                     <div class="w-8 h-8 rounded-lg bg-[#12695F]/10 flex items-center justify-center text-[#0E5C52]">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -637,85 +348,111 @@
                     <svg data-chevron xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0 ml-auto transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div data-collapse-body="import" class="hidden mt-3">
-                <p class="text-xs text-slate-400 mb-4">Kolom yang dikenali: <span class="font-semibold text-slate-500">NIS, Nama</span> (wajib), Alamat, Tgl Masuk, Tgl Keluar, Keterangan, Status Aktif (opsional). Urutan kolom bebas, nama kolom tidak peka huruf besar/kecil.</p>
-                <div class="mobile-import-row flex flex-col sm:flex-row gap-2 items-start sm:items-center mb-4">
-                    <input type="file" id="importFileInput" accept=".csv,.xlsx,.xls" class="text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#12695F]/10 file:text-[#0E5C52] hover:file:bg-[#12695F]/20 file:cursor-pointer cursor-pointer">
-                    <button id="downloadTemplateBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-slate-200 transition">
-                        Unduh Template CSV
-                    </button>
-                </div>
-                <div id="importPreviewWrap" class="hidden space-y-3">
-                    <div id="importIssueBox" class="hidden rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-700"></div>
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
-                        <label class="flex items-center gap-2">Jika NIS sudah ada di database:
-                            <select id="importConflictMode" class="border border-slate-200 bg-slate-50 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#12695F]">
-                                <option value="skip">Lewati (aman)</option>
-                                <option value="update">Timpa data lama</option>
-                            </select>
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="importOnlyProblems"> Tampilkan hanya yang bermasalah</label>
-                        <button id="downloadImportIssuesBtn" type="button" class="font-semibold text-[#0E5C52] hover:underline">Unduh laporan masalah (CSV)</button>
-                    </div>
-                    <div class="flex items-center justify-between flex-wrap gap-2">
-                        <p id="importSummaryText" class="text-sm text-slate-600"></p>
-                        <button id="runImportBtn" type="button" class="inline-flex items-center gap-1.5 bg-[#0E5C52] text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:shadow-md hover:bg-[#0B4A43] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
-                            Impor Data Terpilih
+                    <p class="text-xs text-slate-400 mb-4">Kolom yang dikenali: <span class="font-semibold text-slate-500">NIS, Nama</span> (wajib), Alamat, Tgl Masuk, Tgl Keluar, Keterangan, Status Aktif (opsional). Urutan kolom bebas, nama kolom tidak peka huruf besar/kecil.</p>
+                    <div class="mobile-import-row flex flex-col sm:flex-row gap-2 items-start sm:items-center mb-4">
+                        <input type="file" id="importFileInput" accept=".csv,.xlsx,.xls" class="text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#12695F]/10 file:text-[#0E5C52] hover:file:bg-[#12695F]/20 file:cursor-pointer cursor-pointer">
+                        <button id="downloadTemplateBtn" type="button" class="shrink-0 inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-slate-200 transition">
+                            Unduh Template CSV
                         </button>
                     </div>
-                    <div class="overflow-x-auto scrollbar-thin rounded-xl border border-slate-100 max-h-96 overflow-y-auto">
-                        <table class="w-full text-left text-xs border-collapse">
-                            <thead class="sticky top-0 bg-slate-50">
-                                <tr class="text-slate-500 uppercase tracking-wide">
-                                    <th class="p-2.5 font-semibold"><input type="checkbox" id="importCheckAll" checked></th>
-                                    <th class="p-2.5 font-semibold">No</th>
-                                    <th class="p-2.5 font-semibold">NIS</th>
-                                    <th class="p-2.5 font-semibold">Nama</th>
-                                    <th class="p-2.5 font-semibold">Alamat</th>
-                                    <th class="p-2.5 font-semibold">Masuk</th>
-                                    <th class="p-2.5 font-semibold">Keluar</th>
-                                    <th class="p-2.5 font-semibold">Aktif</th>
-                                    <th class="p-2.5 font-semibold">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="importPreviewBody" class="divide-y divide-slate-100"></tbody>
-                        </table>
+                    <div id="importPreviewWrap" class="hidden space-y-3">
+                        <div id="importIssueBox" class="hidden rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-700"></div>
+                        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
+                            <label class="flex items-center gap-2">Jika NIS sudah ada di database:
+                                <select id="importConflictMode" class="border border-slate-200 bg-slate-50 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#12695F]">
+                                    <option value="skip">Lewati (aman)</option>
+                                    <option value="update">Timpa data lama</option>
+                                </select>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="importOnlyProblems"> Tampilkan hanya yang bermasalah</label>
+                            <button id="downloadImportIssuesBtn" type="button" class="font-semibold text-[#0E5C52] hover:underline">Unduh laporan masalah (CSV)</button>
+                        </div>
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <p id="importSummaryText" class="text-sm text-slate-600"></p>
+                            <button id="runImportBtn" type="button" class="inline-flex items-center gap-1.5 bg-[#0E5C52] text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:shadow-md hover:bg-[#0B4A43] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                                Impor Data Terpilih
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto scrollbar-thin rounded-xl border border-slate-100 max-h-96 overflow-y-auto">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead class="sticky top-0 bg-slate-50">
+                                    <tr class="text-slate-500 uppercase tracking-wide">
+                                        <th class="p-2.5 font-semibold"><input type="checkbox" id="importCheckAll" checked></th>
+                                        <th class="p-2.5 font-semibold">No</th>
+                                        <th class="p-2.5 font-semibold">NIS</th>
+                                        <th class="p-2.5 font-semibold">Nama</th>
+                                        <th class="p-2.5 font-semibold">Alamat</th>
+                                        <th class="p-2.5 font-semibold">Masuk</th>
+                                        <th class="p-2.5 font-semibold">Keluar</th>
+                                        <th class="p-2.5 font-semibold">Aktif</th>
+                                        <th class="p-2.5 font-semibold">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="importPreviewBody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
-                </div>
-            <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-5 sm:p-6">
+
+            <!-- Backup & Restore -->
+            <div class="mobile-card bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-5 sm:p-6">
                 <button type="button" data-collapse="backup" aria-expanded="false" class="w-full flex items-center gap-2 text-left">
-                    <div class="w-8 h-8 rounded-lg bg-[#12695F]/10 flex items-center justify-center text-[#0E5C52] shrink-0"><svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+                    <div class="w-8 h-8 rounded-lg bg-[#12695F]/10 flex items-center justify-center text-[#0E5C52] shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>
+                    </div>
                     <h2 class="font-display text-lg sm:text-xl font-semibold text-[#0B4A43]">Backup &amp; Restore Data</h2>
                     <svg data-chevron xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0 ml-auto transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div data-collapse-body="backup" class="hidden mt-3">
-                <p class="text-xs text-slate-400 mb-4">Backup berisi seluruh data santri beserta riwayat pembayaran (termasuk cicilan) dalam satu file JSON. Simpan file ini di tempat aman.</p>
-                <div class="flex flex-col sm:flex-row gap-2 sm:items-center mb-3">
-                    <button id="downloadBackupBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-[#0E5C52] text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:shadow-md hover:bg-[#0B4A43] transition-all disabled:opacity-50 disabled:cursor-not-allowed">Unduh Backup (JSON)</button>
-                    <input type="file" id="restoreFileInput" accept=".json,application/json" class="text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#12695F]/10 file:text-[#0E5C52] hover:file:bg-[#12695F]/20 file:cursor-pointer cursor-pointer">
-                </div>
-                <div id="restoreWrap" class="hidden space-y-3">
-                    <p id="restoreSummary" class="text-sm text-slate-600"></p>
-                    <p id="restoreIssues" class="text-xs text-rose-600"></p>
-                    <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-                        <label class="flex items-center gap-2">Jika NIS sudah ada:
-                            <select id="restoreMode" class="border border-slate-200 bg-slate-50 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#12695F]">
-                                <option value="skip">Lewati, tambahkan yang belum ada saja</option>
-                                <option value="update">Timpa dengan data dari backup</option>
-                            </select>
-                        </label>
-                        <button id="runRestoreBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-[#0E5C52] text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:shadow-md hover:bg-[#0B4A43] transition-all disabled:opacity-50 disabled:cursor-not-allowed">Pulihkan Data</button>
+                    <p class="text-xs text-slate-400 mb-4">Backup berisi seluruh data santri beserta riwayat pembayaran (termasuk cicilan) dalam satu file JSON. Simpan file ini di tempat aman.</p>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:items-center mb-3">
+                        <button id="downloadBackupBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-[#0E5C52] text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:shadow-md hover:bg-[#0B4A43] transition-all disabled:opacity-50 disabled:cursor-not-allowed">Unduh Backup (JSON)</button>
+                        <input type="file" id="restoreFileInput" accept=".json,application/json" class="text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#12695F]/10 file:text-[#0E5C52] hover:file:bg-[#12695F]/20 file:cursor-pointer cursor-pointer">
+                    </div>
+                    <div id="restoreWrap" class="hidden space-y-3">
+                        <p id="restoreSummary" class="text-sm text-slate-600"></p>
+                        <p id="restoreIssues" class="text-xs text-rose-600"></p>
+                        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                            <label class="flex items-center gap-2">Jika NIS sudah ada:
+                                <select id="restoreMode" class="border border-slate-200 bg-slate-50 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:ring-2 focus:ring-[#12695F]">
+                                    <option value="skip">Lewati, tambahkan yang belum ada saja</option>
+                                    <option value="update">Timpa dengan data dari backup</option>
+                                </select>
+                            </label>
+                            <button id="runRestoreBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-[#0E5C52] text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:shadow-md hover:bg-[#0B4A43] transition-all disabled:opacity-50 disabled:cursor-not-allowed">Pulihkan Data</button>
+                        </div>
                     </div>
                 </div>
             </div>
-                </div>
-            <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                    <h2 class="font-display text-lg sm:text-xl font-semibold text-[#0B4A43]">Data Tersimpan</h2>
-                    <div class="mobile-filter-actions flex flex-col sm:flex-row gap-2 w-full sm:w-auto flex-wrap">
+
+            <!-- Data Tersimpan -->
+            <div class="mobile-card bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-5 sm:p-6">
+                <div class="flex flex-col gap-3 mb-5">
+                    <div class="mobile-section-title flex items-center justify-between gap-2 flex-wrap">
+                        <h2 class="font-display text-lg sm:text-xl font-semibold text-[#0B4A43]">Data Tersimpan</h2>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" id="resetFilterBtn" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+                                Reset Filter
+                            </button>
+                            <button type="button" id="downloadFilteredCsvBtn" title="Unduh data sesuai pencarian, filter status, bulan, dan tahun yang aktif" class="inline-flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-xl text-xs font-semibold hover:bg-emerald-100 active:scale-[0.98] transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                CSV Filter
+                            </button>
+                            <button type="button" id="downloadAllCsvBtn" title="Unduh seluruh data santri, tanpa memperhatikan filter yang aktif" class="inline-flex items-center justify-center gap-1.5 bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-semibold hover:bg-slate-200 active:scale-[0.98] transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                CSV Semua
+                            </button>
+                            <button type="button" id="printReportBtn" title="Cetak laporan bulanan atau tahunan" class="inline-flex items-center justify-center gap-1.5 bg-sky-50 text-sky-700 px-3 py-1.5 rounded-xl text-xs font-semibold hover:bg-sky-100 active:scale-[0.98] transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                                Cetak Laporan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mobile-filter-actions flex flex-col sm:flex-row gap-2 w-full flex-wrap">
                         <div class="flex items-center gap-2 w-full sm:contents">
-                            <div class="search-control relative w-full sm:w-52">
+                            <div class="search-control relative w-full sm:w-56">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                                 <input id="searchInput" type="text" placeholder="Cari NIS, nama, atau alamat..." class="w-full border border-slate-200 bg-slate-50 rounded-xl pl-9 pr-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                             </div>
@@ -727,71 +464,61 @@
                             </button>
                         </div>
                         <div id="filterPanel" class="hidden sm:contents">
-                        <select id="statusAktifFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
-                            <option value="semua">Semua Status Aktif</option>
-                            <option value="aktif">Aktif saja</option>
-                            <option value="nonaktif">Tidak Aktif saja</option>
-                        </select>
-                        <select id="statusBayarFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
-                            <option value="semua">Semua Status Bayar</option>
-                            <option value="lunas">Lunas 12/12 saja</option>
-                            <option value="belum">Belum Lunas saja</option>
-                            <option value="lunas_bulan">Lunas di bulan terpilih</option>
-                            <option value="belum_bulan">Belum lunas di bulan terpilih</option>
-                        </select>
-                        <div class="relative w-full sm:w-auto">
-                            <button type="button" id="bulanBelumFilterBtn" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
-                                <span id="bulanBelumFilterLabel">Semua Bulan</span>
-                                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                            <div id="bulanBelumFilterPanel" class="multi-filter-panel hidden absolute z-20 mt-1 w-56 max-h-72 overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-xl shadow-lg p-2"></div>
-                        </div>
-                        <div class="relative w-full sm:w-auto">
-                            <button type="button" id="yearSelectBtn" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
-                                <span id="yearSelectLabel">Tahun</span>
-                                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                            <div id="yearSelectPanel" class="multi-filter-panel hidden absolute z-20 mt-1 w-36 max-h-72 overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-xl shadow-lg p-2"></div>
-                        </div>
-                        <select id="tahunMasukFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
-                            <option value="semua">Semua Angkatan (Thn Masuk)</option>
-                        </select>
-                        <select id="tahunKeluarFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
-                            <option value="semua">Semua Status Keluar</option>
-                            <option value="belum">Tgl Keluar Belum Diisi</option>
-                            <option value="segera">Segera Boyong (&le;60 hari)</option>
-                            <option value="sudah">Sudah Keluar</option>
-                        </select>
-                        <select id="sortSelect" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
-                            <option value="default">Urutan Default (Terbaru Input)</option>
-                            <option value="nama_az">Nama (A-Z)</option>
-                            <option value="nama_za">Nama (Z-A)</option>
-                            <option value="nis">NIS</option>
-                            <option value="belum_bayar">Status Bayar: Belum Lunas dulu</option>
-                            <option value="sudah_bayar">Status Bayar: Lunas dulu</option>
-                            <option value="aktif_dulu">Status Aktif dulu</option>
-                            <option value="nonaktif_dulu">Tidak Aktif dulu</option>
-                            <option value="tgl_masuk_lama">Tgl Masuk (Terlama dulu)</option>
-                            <option value="tgl_masuk_baru">Tgl Masuk (Terbaru dulu)</option>
-                            <option value="tgl_keluar_lama">Tgl Keluar (Terlama dulu)</option>
-                            <option value="tgl_keluar_baru">Tgl Keluar (Terbaru dulu)</option>
-                            <option value="lama_mondok">Lama Mondok (Terlama dulu)</option>
-                        </select>
-                        <button id="downloadFilteredCsvBtn" title="Unduh data sesuai pencarian, filter status, bulan, dan tahun yang aktif" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-100 active:scale-[0.98] transition">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download Sesuai Filter
-                        </button>
-                        <button id="downloadAllCsvBtn" title="Unduh seluruh data santri, tanpa memperhatikan filter yang aktif" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-slate-200 active:scale-[0.98] transition">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download Semua Data
-                        </button>
-                        <button id="printReportBtn" title="Cetak laporan bulanan atau tahunan" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-sky-100 text-sky-700 px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-sky-100 active:scale-[0.98] transition">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                            Cetak Laporan
-                        </button>
+                            <select id="statusAktifFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                                <option value="semua">Semua Status Aktif</option>
+                                <option value="aktif">Aktif saja</option>
+                                <option value="nonaktif">Tidak Aktif saja</option>
+                            </select>
+                            <select id="statusBayarFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                                <option value="semua">Semua Status Bayar</option>
+                                <option value="lunas">Lunas 12/12 saja</option>
+                                <option value="belum">Belum Lunas saja</option>
+                                <option value="lunas_bulan">Lunas di bulan terpilih</option>
+                                <option value="belum_bulan">Belum lunas di bulan terpilih</option>
+                            </select>
+                            <div class="relative w-full sm:w-auto">
+                                <button type="button" id="bulanBelumFilterBtn" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                                    <span id="bulanBelumFilterLabel">Semua Bulan</span>
+                                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div id="bulanBelumFilterPanel" class="multi-filter-panel hidden absolute z-20 mt-1 w-56 max-h-72 overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-xl shadow-lg p-2"></div>
+                            </div>
+                            <div class="relative w-full sm:w-auto">
+                                <button type="button" id="yearSelectBtn" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                                    <span id="yearSelectLabel">Tahun</span>
+                                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                                <div id="yearSelectPanel" class="multi-filter-panel hidden absolute z-20 mt-1 w-40 max-h-72 overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-xl shadow-lg p-2"></div>
+                            </div>
+                            <select id="tahunMasukFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                                <option value="semua">Semua Angkatan (Thn Masuk)</option>
+                            </select>
+                            <select id="tahunKeluarFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                                <option value="semua">Semua Status Keluar</option>
+                                <option value="belum">Tgl Keluar Belum Diisi</option>
+                                <option value="segera">Segera Boyong (&le;60 hari)</option>
+                                <option value="sudah">Sudah Keluar</option>
+                            </select>
+                            <select id="sortSelect" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                                <option value="default">Urutan Default (Terbaru Input)</option>
+                                <option value="nama_az">Nama (A-Z)</option>
+                                <option value="nama_za">Nama (Z-A)</option>
+                                <option value="nis">NIS</option>
+                                <option value="belum_bayar">Status Bayar: Belum Lunas dulu</option>
+                                <option value="sudah_bayar">Status Bayar: Lunas dulu</option>
+                                <option value="aktif_dulu">Status Aktif dulu</option>
+                                <option value="nonaktif_dulu">Tidak Aktif dulu</option>
+                                <option value="tgl_masuk_lama">Tgl Masuk (Terlama dulu)</option>
+                                <option value="tgl_masuk_baru">Tgl Masuk (Terbaru dulu)</option>
+                                <option value="tgl_keluar_lama">Tgl Keluar (Terlama dulu)</option>
+                                <option value="tgl_keluar_baru">Tgl Keluar (Terbaru dulu)</option>
+                                <option value="lama_mondok">Lama Mondok (Terlama dulu)</option>
+                            </select>
                         </div>
                     </div>
                 </div>
+
+                <!-- Tabel Desktop -->
                 <div class="responsive-data-table hidden xl:block overflow-x-auto scrollbar-thin rounded-xl border border-slate-100">
                     <table class="w-full text-left text-sm border-collapse">
                         <thead class="sticky top-0">
@@ -804,15 +531,18 @@
                                 <th class="p-3 font-semibold">Tgl Keluar</th>
                                 <th class="p-3 font-semibold">Ket</th>
                                 <th class="p-3 font-semibold">Status Aktif</th>
-                                <th class="p-3 font-semibold">Status Sudah Bayar/Tidak</th>
+                                <th class="p-3 font-semibold">Status Pembayaran</th>
                                 <th class="p-3 font-semibold text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="santriTableBody" class="divide-y divide-slate-100"></tbody>
                     </table>
                 </div>
+
+                <!-- Kartu Mobile / Tablet -->
                 <div id="santriCardList" class="responsive-data-cards xl:hidden grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
+                <!-- Pagination -->
                 <div id="pager" class="hidden flex-col sm:flex-row items-center justify-between gap-3 pt-4 mt-3 border-t border-slate-100 text-sm text-slate-500">
                     <div class="flex items-center gap-2 flex-wrap justify-center">
                         <span id="pagerInfo"></span>
@@ -840,14 +570,16 @@
         <svg class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
         Memeriksa sesi login...
     </div>
+
+    <!-- Modal Detail Pembayaran -->
     <div id="detailModalBackdrop" class="hidden fixed inset-0 bg-slate-900/40 z-40 flex items-end sm:items-center justify-center p-0 sm:p-6">
         <div class="modal-anim bg-white w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-3 sticky top-0 bg-white border-b border-slate-100 gap-3">
+            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-3 sticky top-0 bg-white border-b border-slate-100 gap-3 z-10">
                 <div class="min-w-0">
                     <h3 id="detailNama" class="font-display text-lg font-semibold text-[#0B4A43] truncate"></h3>
                     <p id="detailNis" class="text-xs text-slate-500"></p>
                 </div>
-                <button id="closeDetailModalBtn" class="w-8 h-8 shrink-0 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
+                <button type="button" id="closeDetailModalBtn" aria-label="Tutup detail" class="w-8 h-8 shrink-0 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
@@ -858,20 +590,22 @@
                     </label>
                     <div id="detailSummary"></div>
                 </div>
-                <p class="text-xs text-slate-400 -mt-2">Klik satu bulan untuk mengubah status Lunas / Belum.</p>
+                <p class="text-xs text-slate-400 -mt-2">Klik satu bulan untuk mengubah status Lunas / Sebagian / Belum.</p>
                 <div id="detailMonthGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
                 <div class="flex gap-2 pt-2 border-t border-slate-100">
-                    <button id="markAllLunasBtn" class="flex-1 bg-emerald-50 text-emerald-700 py-2 rounded-xl text-xs font-semibold hover:bg-emerald-100 transition">Tandai Semua Bulan Lunas</button>
-                    <button id="markAllBelumBtn" class="flex-1 bg-rose-50 text-rose-600 py-2 rounded-xl text-xs font-semibold hover:bg-rose-100 transition">Tandai Semua Belum Bayar</button>
+                    <button type="button" id="markAllLunasBtn" class="flex-1 bg-emerald-50 text-emerald-700 py-2 rounded-xl text-xs font-semibold hover:bg-emerald-100 transition">Tandai Semua Bulan Lunas</button>
+                    <button type="button" id="markAllBelumBtn" class="flex-1 bg-rose-50 text-rose-600 py-2 rounded-xl text-xs font-semibold hover:bg-rose-100 transition">Tandai Semua Belum Bayar</button>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Modal Edit Santri -->
     <div id="editModalBackdrop" class="hidden fixed inset-0 bg-slate-900/40 z-40 flex items-end sm:items-center justify-center p-0 sm:p-6">
         <div class="modal-anim bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-3 sticky top-0 bg-white border-b border-slate-100">
+            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-3 sticky top-0 bg-white border-b border-slate-100 z-10">
                 <h3 class="font-display text-lg font-semibold text-[#0B4A43]">Edit Data Santri</h3>
-                <button id="closeEditModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
+                <button type="button" id="closeEditModalBtn" aria-label="Tutup edit" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
@@ -919,11 +653,13 @@
             </form>
         </div>
     </div>
+
+    <!-- Modal Pembayaran Bulanan -->
     <div id="payModalBackdrop" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6">
         <div class="modal-anim bg-white w-full sm:max-w-sm sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between px-5 sm:px-6 pt-5 pb-3 sticky top-0 bg-white border-b border-slate-100">
+            <div class="flex items-center justify-between px-5 sm:px-6 pt-5 pb-3 sticky top-0 bg-white border-b border-slate-100 z-10">
                 <h3 id="payModalTitle" class="font-display text-lg font-semibold text-[#0B4A43]"></h3>
-                <button id="closePayModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
+                <button type="button" id="closePayModalBtn" aria-label="Tutup pembayaran" class="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
@@ -977,16 +713,34 @@
             </form>
         </div>
     </div>
+
+    <!-- Modal Cetak Laporan -->
     <div id="reportModalBackdrop" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6">
         <div class="modal-anim bg-white w-full sm:max-w-sm sm:rounded-3xl rounded-t-3xl shadow-2xl">
             <div class="px-5 sm:px-6 pt-5 pb-3 border-b border-slate-100"><h3 class="font-display text-lg font-semibold text-[#0B4A43]">Cetak Laporan</h3></div>
             <div class="space-y-4 px-5 sm:px-6 py-5">
-                <div><label class="block text-slate-700 font-semibold mb-1.5 text-sm">Jenis Laporan</label>
-                    <select id="reportJenis" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition"><option value="tahunan">Tahunan (rekap 12 bulan)</option><option value="bulanan">Bulanan (detail satu bulan)</option></select></div>
-                <div><label class="block text-slate-700 font-semibold mb-1.5 text-sm">Tahun</label><select id="reportTahun" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition"></select></div>
-                <div id="reportBulanWrap" class="hidden"><label class="block text-slate-700 font-semibold mb-1.5 text-sm">Bulan</label><select id="reportBulan" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition"></select></div>
-                <div><label class="block text-slate-700 font-semibold mb-1.5 text-sm">Cakupan Santri</label>
-                    <select id="reportCakupan" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition"><option value="filter">Sesuai filter &amp; pencarian saat ini</option><option value="semua">Semua santri</option></select></div>
+                <div>
+                    <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Jenis Laporan</label>
+                    <select id="reportJenis" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition">
+                        <option value="tahunan">Tahunan (rekap 12 bulan)</option>
+                        <option value="bulanan">Bulanan (detail satu bulan)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Tahun</label>
+                    <select id="reportTahun" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition"></select>
+                </div>
+                <div id="reportBulanWrap" class="hidden">
+                    <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Bulan</label>
+                    <select id="reportBulan" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition"></select>
+                </div>
+                <div>
+                    <label class="block text-slate-700 font-semibold mb-1.5 text-sm">Cakupan Santri</label>
+                    <select id="reportCakupan" class="w-full border border-slate-200 bg-slate-50 rounded-xl px-3.5 py-2.5 focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition">
+                        <option value="filter">Sesuai filter &amp; pencarian saat ini</option>
+                        <option value="semua">Semua santri</option>
+                    </select>
+                </div>
                 <p class="text-xs text-slate-400">Laporan terbuka di tab baru. Pilih &ldquo;Simpan sebagai PDF&rdquo; di dialog cetak untuk membuat file PDF.</p>
                 <div class="flex gap-3 pt-1">
                     <button type="button" id="cancelReportBtn" class="flex-1 bg-slate-100 text-slate-700 font-semibold py-2.5 rounded-xl hover:bg-slate-200 transition">Batal</button>
@@ -995,12 +749,15 @@
             </div>
         </div>
     </div>
+
     <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 items-end"></div>
+
+    <!-- Modal Riwayat Aktivitas -->
     <div id="logModalBackdrop" class="hidden fixed inset-0 bg-slate-900/40 z-40 flex items-end sm:items-center justify-center p-0 sm:p-6">
         <div class="modal-anim bg-white w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[92vh] overflow-y-auto flex flex-col">
-            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-3 sticky top-0 bg-white border-b border-slate-100 gap-3">
+            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-3 sticky top-0 bg-white border-b border-slate-100 gap-3 z-10">
                 <h3 class="font-display text-lg font-semibold text-[#0B4A43]">Riwayat Aktivitas</h3>
-                <button id="closeLogModalBtn" class="w-8 h-8 shrink-0 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
+                <button type="button" id="closeLogModalBtn" aria-label="Tutup riwayat" class="w-8 h-8 shrink-0 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
@@ -1017,8 +774,8 @@
         }
 
         document.addEventListener("DOMContentLoaded", function () {
-            if (Notification.permission !== "granted" && Notification.permission !== "denied") {
-                Notification.requestPermission();
+            if ('Notification' in window && Notification.permission === "default") {
+                Notification.requestPermission().catch(() => {});
             }
         });
 
@@ -1133,7 +890,7 @@
             }
             await writeLog('pulihkan', baru, {});
             toast(`Data ${data.nama} berhasil dipulihkan.`);
-            loadData();
+            await loadData();
             return true;
         }
 
@@ -1339,6 +1096,7 @@
             return monthsSel === 'semua' ? [getBulanIniRef().month] : monthsSel;
         }
 
+        // Perbaikan: jika selectedYears === 'semua', gunakan tahun aktif/berjalan atau tahun yang dipilih agar konsisten dengan label Tahun
         function yearsToCheck(santri, yearsSel) {
             if (yearsSel === 'semua') {
                 const ys = getPembayaranYears(santri);
@@ -1371,15 +1129,6 @@
             if (year === 'semua') return getPembayaranYears(santri).length * 12;
             if (Array.isArray(year)) return year.length * 12;
             return 12;
-        }
-
-        function isBelumBayarBulan(santri, idx, year) {
-            if (year === 'semua') {
-                const years = getPembayaranYears(santri);
-                if (years.length === 0) return true;
-                return years.some(y => !getBulanArray(santri, y)[idx]);
-            }
-            return !getBulanArray(santri, year)[idx];
         }
 
         function normalizeBulan(item) {
@@ -1489,7 +1238,6 @@
             return '';
         }
 
-
         function countLunas(santri, year) {
             if (year === 'semua') {
                 return getPembayaranYears(santri).reduce((sum, y) => sum + getBulanArray(santri, y).filter(Boolean).length, 0);
@@ -1589,20 +1337,21 @@
                 toast('Gagal menyimpan data: ' + msg, 'error');
             } else {
                 toast('Data santri berhasil disimpan!');
-                writeLog('tambah', inserted && inserted[0] ? inserted[0] : { nis: nisVal, nama: namaVal }, { nis: nisVal, nama: namaVal });
+                await writeLog('tambah', inserted && inserted[0] ? inserted[0] : { nis: nisVal, nama: namaVal }, { nis: nisVal, nama: namaVal });
 
-                if (Notification.permission === "granted") {
+                if ('Notification' in window && Notification.permission === "granted" && 'serviceWorker' in navigator) {
                     navigator.serviceWorker.ready.then(function (registration) {
                         registration.showNotification("Data Santri Baru Tersimpan", {
                             body: `${namaVal} (NIS: ${nisVal}) berhasil ditambahkan.`,
                             icon: "icon.png"
                         });
-                    });
+                    }).catch(() => {});
                 }
 
                 document.getElementById('santriForm').reset();
                 document.getElementById('aktif').value = 'true';
                 document.getElementById('tahunKeluar').value = '';
+                await loadData();
             }
 
             btn.disabled = false;
@@ -1614,7 +1363,7 @@
             return { year: now.getFullYear(), month: now.getMonth() };
         }
 
-        let statRef = null;   // null = bulan berjalan; selain itu {year, month} pilihan pengguna
+        let statRef = null;
 
         function getStatRef() {
             if (statRef) return statRef;
@@ -1677,9 +1426,8 @@
         }
 
         function getAwalMingguIni() {
-            // Periode "minggu ini" dihitung sejak hari Rabu s.d. Selasa malam minggu berikutnya.
             const now = new Date();
-            const day = now.getDay(); // 0=Minggu,1=Senin,2=Selasa,3=Rabu,...
+            const day = now.getDay();
             const diffToWednesday = (day - 3 + 7) % 7;
             const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToWednesday);
             start.setHours(0, 0, 0, 0);
@@ -1922,15 +1670,15 @@
                     <td class="p-3">
                         <div class="flex items-center gap-2 flex-wrap">
                             ${statusBayarBadgeHtml(count, total)}
-                            <button onclick="openDetailModal(${santri.id})" class="text-[#0E5C52] text-xs font-semibold hover:underline">Detail</button>
+                            <button type="button" onclick="openDetailModal(${santri.id})" class="text-[#0E5C52] text-xs font-semibold hover:underline">Detail</button>
                         </div>
                     </td>
                     <td class="p-3">
                         <div class="flex items-center justify-center gap-1.5">
-                            <button onclick="openEditModal(${santri.id})" title="Edit" class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#12695F]/10 text-[#0E5C52] hover:bg-[#12695F]/20 transition">
+                            <button type="button" onclick="openEditModal(${santri.id})" title="Edit" class="w-8 h-8 flex items-center justify-center rounded-lg bg-[#12695F]/10 text-[#0E5C52] hover:bg-[#12695F]/20 transition">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>
                             </button>
-                            <button onclick="deleteData(${santri.id})" title="Hapus" class="w-8 h-8 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition">
+                            <button type="button" onclick="deleteData(${santri.id})" title="Hapus" class="w-8 h-8 flex items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 transition">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
                             </button>
                         </div>
@@ -1956,15 +1704,15 @@
                     <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
                         <div class="flex items-center gap-2 flex-wrap">
                             ${statusBayarBadgeHtml(count, total)}
-                            <button onclick="openDetailModal(${santri.id})" class="text-[#0E5C52] text-xs font-semibold hover:underline">Detail</button>
+                            <button type="button" onclick="openDetailModal(${santri.id})" class="text-[#0E5C52] text-xs font-semibold hover:underline">Detail</button>
                         </div>
                     </div>
                     <div class="flex gap-2 pt-1">
-                        <button onclick="openEditModal(${santri.id})" class="flex-1 flex items-center justify-center gap-1.5 bg-[#12695F]/10 text-[#0E5C52] py-2 rounded-xl text-xs font-semibold hover:bg-[#12695F]/20 transition">
+                        <button type="button" onclick="openEditModal(${santri.id})" class="flex-1 flex items-center justify-center gap-1.5 bg-[#12695F]/10 text-[#0E5C52] py-2 rounded-xl text-xs font-semibold hover:bg-[#12695F]/20 transition">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5Z"/></svg>
                             Edit
                         </button>
-                        <button onclick="deleteData(${santri.id})" class="flex-1 flex items-center justify-center gap-1.5 bg-rose-50 text-rose-600 py-2 rounded-xl text-xs font-semibold hover:bg-rose-100 transition">
+                        <button type="button" onclick="deleteData(${santri.id})" class="flex-1 flex items-center justify-center gap-1.5 bg-rose-50 text-rose-600 py-2 rounded-xl text-xs font-semibold hover:bg-rose-100 transition">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
                             Hapus
                         </button>
@@ -1987,8 +1735,8 @@
                 return asc ? diff : -diff;
             };
             switch (sortBy) {
-                case 'nama_az': sorted.sort((a, b) => (a.nama || '').localeCompare(b.nama || '')); break;
-                case 'nama_za': sorted.sort((a, b) => (b.nama || '').localeCompare(a.nama || '')); break;
+                case 'nama_az': sorted.sort((a, b) => (a.nama || '').localeCompare(b.nama || '', 'id')); break;
+                case 'nama_za': sorted.sort((a, b) => (b.nama || '').localeCompare(a.nama || '', 'id')); break;
                 case 'nis': sorted.sort((a, b) => (a.nis || '').localeCompare(b.nis || '', undefined, { numeric: true })); break;
                 case 'belum_bayar': sorted.sort((a, b) => countLunas(a, selectedYears) - countLunas(b, selectedYears)); break;
                 case 'sudah_bayar': sorted.sort((a, b) => countLunas(b, selectedYears) - countLunas(a, selectedYears)); break;
@@ -1999,12 +1747,12 @@
                 case 'tgl_keluar_lama': sorted.sort((a, b) => compareDate(a, b, 'tahun_keluar', true)); break;
                 case 'tgl_keluar_baru': sorted.sort((a, b) => compareDate(a, b, 'tahun_keluar', false)); break;
                 case 'lama_mondok': sorted.sort((a, b) => {
-                        const da = hitungDurasi(a.tanggal_masuk, a.tahun_keluar || null);
-                        const db = hitungDurasi(b.tanggal_masuk, b.tahun_keluar || null);
-                        const va = da ? da.tahun * 12 + da.bulan : -1;
-                        const vb = db ? db.tahun * 12 + db.bulan : -1;
-                        return vb - va;
-                    }); break;
+                    const da = hitungDurasi(a.tanggal_masuk, a.tahun_keluar || null);
+                    const db = hitungDurasi(b.tanggal_masuk, b.tahun_keluar || null);
+                    const va = da ? da.tahun * 12 + da.bulan : -1;
+                    const vb = db ? db.tahun * 12 + db.bulan : -1;
+                    return vb - va;
+                }); break;
             }
             return sorted;
         }
@@ -2057,6 +1805,7 @@
             const tahunMasukFilter = document.getElementById('tahunMasukFilter') ? document.getElementById('tahunMasukFilter').value : 'semua';
             const tahunKeluarFilterVal = document.getElementById('tahunKeluarFilter') ? document.getElementById('tahunKeluarFilter').value : 'semua';
             let filtered = allSantriData;
+
             if (q) {
                 filtered = filtered.filter(s =>
                     (s.nis || '').toLowerCase().includes(q) ||
@@ -2103,6 +1852,22 @@
             updateStats(allSantriData);
             updateFilterBadge();
         }
+
+        document.getElementById('resetFilterBtn').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('statusAktifFilter').value = 'semua';
+            document.getElementById('statusBayarFilter').value = 'semua';
+            document.getElementById('tahunMasukFilter').value = 'semua';
+            document.getElementById('tahunKeluarFilter').value = 'semua';
+            document.getElementById('sortSelect').value = 'default';
+            selectedMonths = 'semua';
+            selectedYears = [new Date().getFullYear()];
+            renderBulanFilterPanel();
+            updateBulanFilterLabel();
+            renderYearFilterPanel();
+            updateYearFilterLabel();
+            applyFilter();
+        });
 
         const filterPanel = document.getElementById('filterPanel');
         const filterToggleBtn = document.getElementById('filterToggleBtn');
@@ -2420,6 +2185,7 @@
         document.getElementById('importFileInput').addEventListener('change', function (e) {
             const file = e.target.files[0];
             if (!file) return;
+            const inputEl = this;
             const reader = new FileReader();
             reader.onload = function (evt) {
                 try {
@@ -2427,14 +2193,23 @@
                     const firstSheet = wb.Sheets[wb.SheetNames[0]];
                     let rawRows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
                     rawRows = rawRows.filter(r => Object.values(r).some(v => String(v).trim() !== ''));
-                    if (rawRows.length === 0) { toast('File kosong atau tidak ada baris data.', 'error'); return; }
-                    if (rawRows.length > IMPORT_MAX_ROWS) { toast(`File terlalu besar (${rawRows.length} baris). Maksimal ${IMPORT_MAX_ROWS} baris per impor.`, 'error'); return; }
+                    if (rawRows.length === 0) {
+                        inputEl.value = '';
+                        toast('File kosong atau tidak ada baris data.', 'error');
+                        return;
+                    }
+                    if (rawRows.length > IMPORT_MAX_ROWS) {
+                        inputEl.value = '';
+                        toast(`File terlalu besar (${rawRows.length} baris). Maksimal ${IMPORT_MAX_ROWS} baris per impor.`, 'error');
+                        return;
+                    }
 
                     const headers = Object.keys(rawRows[0]).map(normalizeHeaderKey);
                     const known = new Set(Object.values(IMPORT_FIELD_ALIASES).flat());
                     const hasCol = (f) => IMPORT_FIELD_ALIASES[f].some(al => headers.includes(al));
                     const missing = ['nis', 'nama'].filter(f => !hasCol(f));
                     if (missing.length) {
+                        inputEl.value = '';
                         toast(`Kolom wajib tidak ditemukan: ${missing.map(m => m.toUpperCase()).join(', ')}. Periksa baris judul file.`, 'error');
                         return;
                     }
@@ -2447,6 +2222,7 @@
                     importRawRows = rawRows;
                     rebuildImportPreview();
                 } catch (err) {
+                    inputEl.value = '';
                     toast('Gagal membaca file: ' + err.message, 'error');
                 }
             };
@@ -2534,7 +2310,7 @@
             btn.textContent = 'Impor Data Terpilih';
 
             if (sukses + diperbarui > 0) {
-                writeLog('impor', null, { jumlah: sukses, diperbarui, daftar_nis: suksesNis });
+                await writeLog('impor', null, { jumlah: sukses, diperbarui, daftar_nis: suksesNis });
                 toast(`${sukses} data baru diimpor${diperbarui ? ', ' + diperbarui + ' diperbarui' : ''}.${gagalList.length ? ' ' + gagalList.length + ' gagal.' : ''}`, gagalList.length ? 'info' : 'success');
             }
             if (gagalList.length > 0) {
@@ -2545,10 +2321,10 @@
             document.getElementById('importFileInput').value = '';
             importRows = [];
             importRawRows = [];
-            loadData();
+            await loadData();
         });
 
-        // ================= Kartu yang bisa dilipat =================
+        // Kartu yang bisa dilipat
         document.querySelectorAll('[data-collapse]').forEach(btn => {
             const key = btn.dataset.collapse;
             const body = document.querySelector(`[data-collapse-body="${key}"]`);
@@ -2569,7 +2345,7 @@
             apply();
         });
 
-        // ================= Backup & Restore =================
+        // Backup & Restore
         async function downloadBackup(silent) {
             const { data, error } = await _supabase.from('santri_bulanan').select('*').order('id', { ascending: true });
             if (error) { toast('Gagal mengambil data untuk backup: ' + error.message, 'error'); return false; }
@@ -2581,7 +2357,7 @@
             link.href = url; link.download = `backup-data-santri-${stamp}.json`;
             document.body.appendChild(link); link.click(); document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            writeLog('backup', null, { jumlah: data.length, otomatis: !!silent });
+            await writeLog('backup', null, { jumlah: data.length, otomatis: !!silent });
             toast(silent ? `Backup pengaman otomatis diunduh (${data.length} data).` : `Backup berhasil diunduh (${data.length} data).`, 'info');
             return true;
         }
@@ -2610,6 +2386,7 @@
         document.getElementById('restoreFileInput').addEventListener('change', function (e) {
             const file = e.target.files[0];
             if (!file) return;
+            const inputEl = this;
             const reader = new FileReader();
             reader.onload = function (evt) {
                 try {
@@ -2632,6 +2409,7 @@
                     document.getElementById('runRestoreBtn').disabled = restoreRows.length === 0;
                     document.getElementById('restoreWrap').classList.remove('hidden');
                 } catch (err) {
+                    inputEl.value = '';
                     restoreRows = [];
                     document.getElementById('restoreWrap').classList.add('hidden');
                     toast('File backup tidak valid: ' + err.message, 'error');
@@ -2669,17 +2447,17 @@
             btn.textContent = 'Pulihkan Data';
 
             if (berhasil > 0) {
-                writeLog('restore', null, { mode, ditambah: berhasil - nTimpa, diperbarui: nTimpa, dilewati });
+                await writeLog('restore', null, { mode, ditambah: berhasil - nTimpa, diperbarui: nTimpa, dilewati });
                 toast(`${berhasil} data berhasil dipulihkan.`);
             }
             if (gagal.length) toast('Sebagian gagal: ' + gagal[0], 'error');
             document.getElementById('restoreWrap').classList.add('hidden');
             document.getElementById('restoreFileInput').value = '';
             restoreRows = [];
-            loadData();
+            await loadData();
         });
 
-        // ================= Cetak Laporan =================
+        // Cetak Laporan
         function updateReportMode() {
             document.getElementById('reportBulanWrap').classList.toggle('hidden', document.getElementById('reportJenis').value !== 'bulanan');
         }
@@ -2770,7 +2548,9 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
 
         async function loadData() {
             const tbody = document.getElementById('santriTableBody');
-            tbody.innerHTML = '<tr><td colspan="10" class="text-center p-6 text-slate-400">Memuat data...</td></tr>';
+            if (!allSantriData.length) {
+                tbody.innerHTML = '<tr><td colspan="10" class="text-center p-6 text-slate-400">Memuat data...</td></tr>';
+            }
 
             const { data: santriList, error } = await _supabase
                 .from('santri_bulanan')
@@ -2802,9 +2582,9 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
                 toast('Gagal menghapus data: ' + error.message, 'error');
                 return;
             }
-            writeLog('hapus', santri, { nis: santri && santri.nis, nama: santri && santri.nama, snapshot });
+            await writeLog('hapus', santri, { nis: santri && santri.nis, nama: santri && santri.nama, snapshot });
             toast('Data berhasil dihapus.', 'info', snapshot ? { label: 'Urungkan', onClick: () => pulihkanSantri(snapshot) } : null);
-            loadData();
+            await loadData();
         }
 
         function openDetailModal(id) {
@@ -2821,7 +2601,9 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
         }
 
         document.getElementById('mingguIniToggle').addEventListener('click', () => {
-            document.getElementById('mingguIniBody').classList.toggle('hidden');
+            const body = document.getElementById('mingguIniBody');
+            const isHidden = body.classList.toggle('hidden');
+            document.getElementById('mingguIniToggle').setAttribute('aria-expanded', String(!isHidden));
             document.getElementById('mingguIniChevron').classList.toggle('rotate-180');
         });
 
@@ -2852,7 +2634,7 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
                 const st = statusBulan(item);
                 const [box, txt, label] = STYLE[st];
                 return `
-                    <button onclick="openPayModal(${santri.id}, ${detailModalYear}, ${i})"
+                    <button type="button" onclick="openPayModal(${santri.id}, ${detailModalYear}, ${i})"
                         class="rounded-xl border ${box} p-3 text-center transition">
                         <p class="text-xs font-semibold text-slate-500">${m}</p>
                         <p class="mt-1 text-sm font-bold ${txt}">${label}</p>
@@ -2866,7 +2648,7 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
             const count = arr.filter(i => i.lunas).length;
             const nSebagian = arr.filter(i => i.sebagian).length;
             const totalSisa = arr.reduce((s, i) => s + sisaTagihan(i), 0);
-            document.getElementById('detailSummary').innerHTML = statusBayarBadgeHtml(count) +
+            document.getElementById('detailSummary').innerHTML = statusBayarBadgeHtml(count, 12) +
                 `<span class="text-slate-400 text-xs ml-2">${count} dari 12 bulan lunas${nSebagian ? ' &middot; ' + nSebagian + ' sebagian' : ''}${totalSisa ? ' &middot; sisa tagihan ' + formatRupiah(totalSisa) : ''}</span>`;
         }
 
@@ -2988,14 +2770,14 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
             btn.disabled = true;
             btn.textContent = 'Menyimpan...';
 
-            _supabase.from('santri_bulanan').update({ pembayaran: updatedPembayaran }).eq('id', payModalId).then(({ error }) => {
+            _supabase.from('santri_bulanan').update({ pembayaran: updatedPembayaran }).eq('id', payModalId).then(async ({ error }) => {
                 btn.disabled = false;
                 btn.textContent = 'Simpan';
                 if (error) {
                     toast('Gagal menyimpan data pembayaran: ' + error.message, 'error');
                 } else {
                     santri.pembayaran = updatedPembayaran;
-                    writeLog('ubah_pembayaran', santri, {
+                    await writeLog('ubah_pembayaran', santri, {
                         tahun: payModalYear,
                         bulan: MONTHS_FULL[payModalMonthIndex],
                         status: item.lunas ? 'Lunas' : (item.sebagian ? 'Sebagian' : 'Belum'),
@@ -3019,12 +2801,12 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
                 : (item.sebagian ? { ...item, lunas: false, sebagian: false, jumlah: null, cicilan: [] } : { ...item, lunas: false }));
             const updatedPembayaran = { ...(santri.pembayaran || {}), [year]: arr };
 
-            _supabase.from('santri_bulanan').update({ pembayaran: updatedPembayaran }).eq('id', id).then(({ error }) => {
+            _supabase.from('santri_bulanan').update({ pembayaran: updatedPembayaran }).eq('id', id).then(async ({ error }) => {
                 if (error) {
                     toast('Gagal mengubah status bayar: ' + error.message, 'error');
                 } else {
                     santri.pembayaran = updatedPembayaran;
-                    writeLog('tandai_semua', santri, { tahun: year, status: value ? 'Lunas' : 'Belum' });
+                    await writeLog('tandai_semua', santri, { tahun: year, status: value ? 'Lunas' : 'Belum' });
                     renderDetailModal();
                     applyFilter();
                     toast(value ? `Semua bulan tahun ${year} ditandai lunas.` : `Semua bulan tahun ${year} ditandai belum bayar.`, 'info');
@@ -3104,19 +2886,27 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
                             perubahan[FIELD_LABEL[key] || key] = { dari: before, ke: after };
                         }
                     });
-                    writeLog('edit_data', { id, nis: updatedData.nis, nama: updatedData.nama }, { perubahan });
+                    await writeLog('edit_data', { id, nis: updatedData.nis, nama: updatedData.nama }, { perubahan });
                 }
                 closeEditModal();
-                loadData();
+                await loadData();
             }
 
             btn.disabled = false;
             btn.textContent = 'Simpan Perubahan';
         });
 
+        let realtimeTimer = null;
         _supabase
             .channel('public:santri_bulanan:admin')
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'santri_bulanan' }, () => loadData())
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'santri_bulanan' }, () => {
+                clearTimeout(realtimeTimer);
+                realtimeTimer = setTimeout(() => {
+                    if (document.getElementById('payModalBackdrop').classList.contains('hidden')) {
+                        loadData();
+                    }
+                }, 350);
+            })
             .subscribe();
 
         (async function init() {
@@ -3128,7 +2918,7 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
             document.getElementById('userEmail').textContent = session.user.email;
             document.getElementById('checkingAuth').classList.add('hidden');
             document.getElementById('app').classList.remove('hidden');
-            loadData();
+            await loadData();
         })();
     </script>
 </body>
