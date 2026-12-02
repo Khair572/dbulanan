@@ -18,7 +18,7 @@
         body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #F5F7F6; }
         .font-display { font-family: 'Fraunces', Georgia, serif; }
         .brand-topbar { height: 4px; background: linear-gradient(90deg, var(--gold-light), var(--brand-tint) 55%, var(--brand-dark)); }
-        .scrollbar-thin::-webkit-scrollbar { height: 8px; }
+        .scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
         .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         @keyframes toast-in { from { opacity: 0; transform: translateY(-8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .toast-anim { animation: toast-in .25s ease-out; }
@@ -29,13 +29,13 @@
 <body class="bg-[#F5F7F6] min-h-screen text-slate-800">
     <div class="brand-topbar"></div>
 
-    <header class="bg-white border-b border-slate-200/70 sticky top-0 z-10">
-        <div class="container mx-auto px-4 sm:px-6 py-4 max-w-7xl flex items-center justify-between gap-3">
+    <header class="bg-white border-b border-slate-200/70 sticky top-0 z-20">
+        <div class="container mx-auto px-4 sm:px-6 py-3.5 sm:py-4 max-w-7xl flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
                 <img src="icon.png" alt="" class="w-10 h-10 shrink-0 rounded-xl shadow-sm ring-1 ring-black/5">
                 <div class="min-w-0">
                     <h1 class="font-display text-lg sm:text-xl font-semibold text-[#0B4A43] leading-tight truncate">Data Bulanan Santri</h1>
-                    <p class="text-xs text-slate-500">Darul Qur'an Wal Hadist AL-IDRISY</p>
+                    <p class="text-xs text-slate-500 truncate">Darul Qur'an Wal Hadist AL-IDRISY</p>
                 </div>
             </div>
             <div class="flex items-center gap-2 text-xs text-slate-500 shrink-0">
@@ -44,7 +44,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="theme-icon-sun w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                 </button>
                 <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-slate-300" title="Status realtime"></span>
-                <span id="statusText" class="hidden sm:inline">Menghubungkan...</span>
+                <span id="statusText" class="hidden sm:inline font-medium">Menghubungkan...</span>
                 <a href="admin/login.html" title="Masuk sebagai Admin" aria-label="Masuk sebagai Admin" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-[#0E5C52] active:scale-95 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </a>
@@ -52,15 +52,17 @@
         </div>
     </header>
 
-    <div class="container mx-auto p-4 sm:p-6 max-w-7xl space-y-6">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+    <main class="container mx-auto p-4 sm:p-6 max-w-7xl space-y-6">
+        <section aria-label="Ringkasan statistik" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5 border-t-2 border-[#12695F]/40">
                 <p class="text-xs sm:text-sm text-slate-500 font-medium">Total Santri</p>
                 <p id="statTotal" class="font-display text-2xl sm:text-3xl font-semibold text-[#0B4A43] mt-1">0</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Terdaftar di database</p>
             </div>
             <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5 border-t-2 border-sky-400/50">
                 <p class="text-xs sm:text-sm text-slate-500 font-medium">Santri Aktif</p>
                 <p id="statAktif" class="font-display text-2xl sm:text-3xl font-semibold text-sky-600 mt-1">0</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Status keaktifan saat ini</p>
             </div>
             <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5 border-t-2 border-emerald-400/60">
                 <p class="text-xs sm:text-sm text-slate-500 font-medium">Lunas</p>
@@ -68,7 +70,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     <span id="statLunasYear" class="truncate"></span>
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                    <select class="stat-period-sel absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Pilih bulan dan tahun"></select>
+                    <select class="stat-period-sel absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Pilih bulan dan tahun statistik lunas"></select>
                 </div>
                 <p id="statLunas" class="font-display text-2xl sm:text-3xl font-semibold text-emerald-600 mt-1">0</p>
                 <p id="statLunasSub" class="text-[11px] text-slate-400 mt-0.5"></p>
@@ -79,55 +81,76 @@
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     <span id="statBelumLunasYear" class="truncate"></span>
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                    <select class="stat-period-sel absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Pilih bulan dan tahun"></select>
+                    <select class="stat-period-sel absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Pilih bulan dan tahun statistik belum lunas"></select>
                 </div>
                 <p id="statBelumLunas" class="font-display text-2xl sm:text-3xl font-semibold text-amber-600 mt-1">0</p>
                 <p id="statBelumLunasSub" class="text-[11px] text-slate-400 mt-0.5"></p>
             </div>
-        </div>
+        </section>
 
-        <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 overflow-hidden">
-            <button type="button" id="mingguIniToggle" class="w-full flex items-center gap-2 p-4 sm:p-5 text-left">
-                <div class="w-8 h-8 rounded-lg bg-[#12695F]/10 flex items-center justify-center text-[#0E5C52] shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+        <section aria-label="Riwayat pembayaran per periode" class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 overflow-hidden">
+            <button type="button" id="mingguIniToggle" aria-expanded="false" aria-controls="mingguIniBody" class="w-full flex items-center gap-3 p-4 sm:p-5 text-left hover:bg-slate-50/70 transition">
+                <div class="w-9 h-9 rounded-xl bg-[#12695F]/10 flex items-center justify-center text-[#0E5C52] shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <span id="mingguIniTitle" class="font-display text-base font-semibold text-[#0B4A43]">Bayar Minggu Ini</span>
-                    <span id="mingguIniCount" class="ml-1.5 text-xs font-semibold text-[#0E5C52] bg-[#12695F]/10 px-2 py-0.5 rounded-full align-middle">0</span>
-                    <p id="mingguIniRange" class="text-xs text-slate-400"></p>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="mingguIniTitle" class="font-display text-base font-semibold text-[#0B4A43]">Bayar Minggu Ini</span>
+                        <span id="mingguIniCount" class="text-xs font-semibold text-[#0E5C52] bg-[#12695F]/10 px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <p id="mingguIniRange" class="text-xs text-slate-400 mt-0.5"></p>
                 </div>
                 <svg id="mingguIniChevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div id="mingguIniBody" class="hidden px-4 sm:px-5 pb-4 sm:pb-5 space-y-2">
-                <div class="space-y-2.5 pb-1">
+            <div id="mingguIniBody" class="hidden px-4 sm:px-5 pb-4 sm:pb-5 space-y-3 border-t border-slate-100 pt-3.5">
+                <div class="space-y-2.5">
                     <div id="mingguPresetBtns" class="flex flex-wrap gap-1.5">
                         <button type="button" data-preset="hari" class="px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-600">Hari ini</button>
                         <button type="button" data-preset="minggu" class="px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-600">Minggu ini</button>
                         <button type="button" data-preset="lalu" class="px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-600">Minggu lalu</button>
                         <button type="button" data-preset="bulan" class="px-3 py-1.5 rounded-full text-xs font-semibold transition bg-slate-100 text-slate-600">Bulan ini</button>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="block text-[11px] text-slate-400">Dari tanggal
-                            <input type="date" id="mingguFrom" class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-2.5 py-2 text-sm text-slate-700 outline-none focus:bg-white focus:ring-2 focus:ring-[#12695F]">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="block text-[11px] font-medium text-slate-500">Dari tanggal
+                            <input type="date" id="mingguFrom" class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm text-slate-700 outline-none focus:bg-white focus:ring-2 focus:ring-[#12695F]">
                         </label>
-                        <label class="block text-[11px] text-slate-400">Sampai tanggal
-                            <input type="date" id="mingguTo" class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-2.5 py-2 text-sm text-slate-700 outline-none focus:bg-white focus:ring-2 focus:ring-[#12695F]">
+                        <label class="block text-[11px] font-medium text-slate-500">Sampai tanggal
+                            <input type="date" id="mingguTo" class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm text-slate-700 outline-none focus:bg-white focus:ring-2 focus:ring-[#12695F]">
                         </label>
                     </div>
                     <p class="text-[11px] text-slate-400">Isi kedua tanggal dengan tanggal yang sama untuk melihat satu hari saja.</p>
                     <p id="mingguIniTotal" class="text-xs font-semibold text-emerald-600 hidden"></p>
                 </div>
                 <div id="mingguIniList" class="space-y-2"></div>
-                <p id="mingguIniEmpty" class="text-sm text-slate-400 text-center py-3 hidden">Belum ada pembayaran yang tercatat minggu ini.</p>
+                <p id="mingguIniEmpty" class="text-sm text-slate-400 text-center py-4 hidden">Belum ada pembayaran yang tercatat minggu ini.</p>
             </div>
-        </div>
+        </section>
 
-        <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-5 sm:p-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-                <h2 class="font-display text-lg sm:text-xl font-semibold text-[#0B4A43]">Daftar Data Santri</h2>
-                <div class="flex flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+        <section aria-label="Daftar data santri" class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-6">
+            <div class="flex flex-col gap-4 mb-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-lg sm:text-xl font-semibold text-[#0B4A43]">Daftar Data Santri</h2>
+                        <p id="filterSummaryText" class="text-xs text-slate-400 mt-0.5"></p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" id="resetFilterBtn" class="hidden inline-flex items-center gap-1.5 border border-slate-200 bg-white text-slate-600 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-50 active:scale-[0.98] transition">
+                            Reset Filter
+                        </button>
+                        <button type="button" id="downloadFilteredCsvBtn" title="Unduh data sesuai pencarian, filter status, bulan, dan tahun yang aktif" class="inline-flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-emerald-100 active:scale-[0.98] transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Download Sesuai Filter
+                        </button>
+                        <button type="button" id="downloadAllCsvBtn" title="Unduh seluruh data santri, tanpa memperhatikan filter yang aktif" class="inline-flex items-center justify-center gap-1.5 bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-slate-200 active:scale-[0.98] transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Download Semua Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
                     <div class="flex items-center gap-2 w-full sm:w-auto">
-                        <div class="relative flex-1 sm:w-52">
+                        <div class="relative flex-1 sm:w-60">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                             <input id="searchInput" type="text" placeholder="Cari NIS, nama, atau alamat..." class="w-full border border-slate-200 bg-slate-50 rounded-xl pl-9 pr-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                         </div>
@@ -138,43 +161,44 @@
                             <span id="filterActiveBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#0E5C52] text-white text-[10px] font-semibold items-center justify-center leading-none">0</span>
                         </button>
                     </div>
-                    <div id="filterPanel" class="hidden sm:contents">
-                        <select id="statusAktifFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+
+                    <div id="filterPanel" class="hidden sm:flex sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+                        <select id="statusAktifFilter" aria-label="Filter status aktif" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                             <option value="semua">Semua Status Aktif</option>
                             <option value="aktif">Aktif saja</option>
                             <option value="nonaktif">Tidak Aktif saja</option>
                         </select>
-                        <select id="statusBayarFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                        <select id="statusBayarFilter" aria-label="Filter status pembayaran" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                             <option value="semua">Semua Status Bayar</option>
-                            <option value="lunas">Lunas 12/12 saja</option>
-                            <option value="belum">Belum Lunas saja</option>
+                            <option value="lunas">Lunas penuh saja</option>
+                            <option value="belum">Belum lunas penuh saja</option>
                             <option value="lunas_bulan">Lunas di bulan terpilih</option>
                             <option value="belum_bulan">Belum lunas di bulan terpilih</option>
                         </select>
                         <div class="relative w-full sm:w-auto">
-                            <button type="button" id="bulanBelumFilterBtn" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                            <button type="button" id="bulanBelumFilterBtn" aria-expanded="false" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                                 <span id="bulanBelumFilterLabel">Semua Bulan</span>
                                 <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                             </button>
-                            <div id="bulanBelumFilterPanel" class="multi-filter-panel hidden absolute z-20 mt-1 w-56 max-h-72 overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-xl shadow-lg p-2"></div>
+                            <div id="bulanBelumFilterPanel" class="multi-filter-panel hidden absolute left-0 z-30 mt-1 w-56 max-h-72 overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-xl shadow-lg p-2"></div>
                         </div>
                         <div class="relative w-full sm:w-auto">
-                            <button type="button" id="yearSelectBtn" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                            <button type="button" id="yearSelectBtn" aria-expanded="false" class="w-full sm:w-auto flex items-center justify-between gap-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                                 <span id="yearSelectLabel">Tahun</span>
                                 <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                             </button>
-                            <div id="yearSelectPanel" class="multi-filter-panel hidden absolute z-20 mt-1 w-36 max-h-72 overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-xl shadow-lg p-2"></div>
+                            <div id="yearSelectPanel" class="multi-filter-panel hidden absolute left-0 z-30 mt-1 w-44 max-h-72 overflow-y-auto scrollbar-thin bg-white border border-slate-200 rounded-xl shadow-lg p-2"></div>
                         </div>
-                        <select id="tahunMasukFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                        <select id="tahunMasukFilter" aria-label="Filter angkatan tahun masuk" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                             <option value="semua">Semua Angkatan (Thn Masuk)</option>
                         </select>
-                        <select id="tahunKeluarFilter" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                        <select id="tahunKeluarFilter" aria-label="Filter status keluar" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                             <option value="semua">Semua Status Keluar</option>
                             <option value="belum">Tgl Keluar Belum Diisi</option>
                             <option value="segera">Segera Boyong (&le;60 hari)</option>
                             <option value="sudah">Sudah Keluar</option>
                         </select>
-                        <select id="sortSelect" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
+                        <select id="sortSelect" aria-label="Urutkan data santri" class="w-full sm:w-auto border border-slate-200 bg-slate-50 rounded-xl px-3 py-2 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] focus:border-[#12695F] outline-none transition">
                             <option value="default">Urutan Default (Terbaru Input)</option>
                             <option value="nama_az">Nama (A-Z)</option>
                             <option value="nama_za">Nama (Z-A)</option>
@@ -189,22 +213,15 @@
                             <option value="tgl_keluar_baru">Tgl Keluar (Terbaru dulu)</option>
                             <option value="lama_mondok">Lama Mondok (Terlama dulu)</option>
                         </select>
-                        <button id="downloadFilteredCsvBtn" title="Unduh data sesuai pencarian, filter status, bulan, dan tahun yang aktif" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-emerald-50 text-emerald-700 px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-emerald-100 active:scale-[0.98] transition">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download Sesuai Filter
-                        </button>
-                        <button id="downloadAllCsvBtn" title="Unduh seluruh data santri, tanpa memperhatikan filter yang aktif" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-slate-100 text-slate-700 px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-slate-200 active:scale-[0.98] transition">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download Semua Data
-                        </button>
                     </div>
                 </div>
             </div>
+
             <div class="responsive-data-table hidden lg:block overflow-x-auto scrollbar-thin rounded-xl border border-slate-100">
                 <table class="w-full text-left text-sm border-collapse">
                     <thead>
                         <tr class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wide">
-                            <th class="p-3 font-semibold">No</th>
+                            <th class="p-3 font-semibold w-12 text-center">No</th>
                             <th class="p-3 font-semibold">NIS</th>
                             <th class="p-3 font-semibold">Nama</th>
                             <th class="p-3 font-semibold">Alamat</th>
@@ -212,15 +229,16 @@
                             <th class="p-3 font-semibold">Tgl Keluar</th>
                             <th class="p-3 font-semibold">Ket</th>
                             <th class="p-3 font-semibold">Status Aktif</th>
-                            <th class="p-3 font-semibold">Status Sudah Bayar/Tidak</th>
+                            <th class="p-3 font-semibold">Status Pembayaran</th>
                         </tr>
                     </thead>
                     <tbody id="santriTableBody" class="divide-y divide-slate-100"></tbody>
                 </table>
             </div>
+
             <div id="santriCardList" class="responsive-data-cards lg:hidden space-y-3"></div>
 
-            <div id="pager" class="hidden flex-col sm:flex-row items-center justify-between gap-3 pt-4 mt-3 border-t border-slate-100 text-sm text-slate-500">
+            <div id="pager" class="hidden flex-col sm:flex-row items-center justify-between gap-3 pt-4 mt-4 border-t border-slate-100 text-sm text-slate-500">
                 <div class="flex items-center gap-2 flex-wrap justify-center">
                     <span id="pagerInfo"></span>
                     <label class="flex items-center gap-1.5 text-xs">Per halaman
@@ -239,16 +257,17 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 mx-auto mb-2 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
                 <p id="emptyMessageText">Belum ada data santri yang tersimpan.</p>
             </div>
-        </div>
-    </div>
-    <div id="detailModalBackdrop" class="hidden fixed inset-0 bg-slate-900/40 z-40 flex items-end sm:items-center justify-center p-0 sm:p-6">
-        <div class="modal-anim bg-white w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-3 sticky top-0 bg-white border-b border-slate-100 gap-3">
+        </section>
+    </main>
+
+    <div id="detailModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailNama" class="hidden fixed inset-0 bg-slate-900/40 z-40 flex items-end sm:items-center justify-center p-0 sm:p-6">
+        <div class="modal-anim bg-white w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl shadow-2xl max-h-[92vh] overflow-y-auto scrollbar-thin">
+            <div class="flex items-center justify-between px-5 sm:px-7 pt-5 sm:pt-6 pb-3 sticky top-0 bg-white border-b border-slate-100 gap-3 z-10">
                 <div class="min-w-0">
                     <h3 id="detailNama" class="text-base sm:text-lg font-bold text-slate-800 truncate"></h3>
                     <p id="detailNis" class="text-xs text-slate-500"></p>
                 </div>
-                <button id="closeDetailModalBtn" class="w-8 h-8 shrink-0 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
+                <button type="button" id="closeDetailModalBtn" aria-label="Tutup detail pembayaran" class="w-8 h-8 shrink-0 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-600 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
@@ -257,23 +276,24 @@
                     <label class="text-sm font-semibold text-slate-700">Tahun:
                         <select id="detailYearSelect" class="ml-2 border border-slate-200 bg-slate-50 rounded-xl px-3 py-1.5 text-sm focus:bg-white focus:ring-2 focus:ring-[#12695F] outline-none transition"></select>
                     </label>
-                    <div id="detailSummary"></div>
+                    <div id="detailSummary" class="flex items-center flex-wrap gap-1"></div>
                 </div>
-                <div id="detailMonthGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
-                <p class="text-xs text-slate-400">Status bulan hanya bisa diubah oleh admin melalui panel admin.</p>
+                <div id="detailMonthGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                <p class="text-xs text-slate-400">Mohon di cek data-nya setelah melakukan pembayaran.</p>
             </div>
         </div>
     </div>
-    <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 items-end"></div>
+
+    <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 items-end pointer-events-none"></div>
 
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('service-worker.js');
+            navigator.serviceWorker.register('service-worker.js').catch(() => {});
         }
 
         document.addEventListener("DOMContentLoaded", function () {
-            if (Notification.permission !== "granted" && Notification.permission !== "denied") {
-                Notification.requestPermission();
+            if (typeof Notification !== 'undefined' && Notification.permission !== "granted" && Notification.permission !== "denied") {
+                Notification.requestPermission().catch(() => {});
             }
         });
 
@@ -292,6 +312,8 @@
         let selectedYears = [new Date().getFullYear()];
         let detailModalSantriId = null;
         let detailModalYear = selectedYears[0];
+        let lastDetailTrigger = null;
+        let statRef = null;
 
         function yearOptions() {
             const current = new Date().getFullYear();
@@ -317,8 +339,14 @@
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const isOpen = !panel.classList.contains('hidden');
-                document.querySelectorAll('.multi-filter-panel').forEach(p => p.classList.add('hidden'));
-                if (!isOpen) panel.classList.remove('hidden');
+                document.querySelectorAll('.multi-filter-panel').forEach(p => {
+                    p.classList.add('hidden');
+                    if (p.previousElementSibling) p.previousElementSibling.setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
+                    panel.classList.remove('hidden');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
             });
         }
 
@@ -327,6 +355,7 @@
                 const btn = p.previousElementSibling;
                 if (!p.classList.contains('hidden') && !p.contains(e.target) && !(btn && btn.contains(e.target))) {
                     p.classList.add('hidden');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
                 }
             });
         });
@@ -432,14 +461,25 @@
             }
         }
 
+        function getBulanIniRef() {
+            const now = new Date();
+            return { year: now.getFullYear(), month: now.getMonth() };
+        }
+
+        function getStatRef() {
+            if (statRef) return statRef;
+            const now = new Date();
+            return { year: now.getFullYear(), month: now.getMonth() };
+        }
+
         function monthsToCheck(monthsSel) {
-            return monthsSel === 'semua' ? [getBulanIniRef().month] : monthsSel;
+            return monthsSel === 'semua' ? [getStatRef().month] : monthsSel;
         }
 
         function yearsToCheck(santri, yearsSel) {
             if (yearsSel === 'semua') {
                 const ys = getPembayaranYears(santri);
-                return ys.length ? ys : [new Date().getFullYear()];
+                return ys.length ? ys : [getStatRef().year];
             }
             return yearsSel;
         }
@@ -468,15 +508,6 @@
             if (year === 'semua') return getPembayaranYears(santri).length * 12;
             if (Array.isArray(year)) return year.length * 12;
             return 12;
-        }
-
-        function isBelumBayarBulan(santri, idx, year) {
-            if (year === 'semua') {
-                const years = getPembayaranYears(santri);
-                if (years.length === 0) return true;
-                return years.some(y => !getBulanArray(santri, y)[idx]);
-            }
-            return !getBulanArray(santri, year)[idx];
         }
 
         function normalizeBulan(item) {
@@ -600,7 +631,7 @@
             const container = document.getElementById('toastContainer');
             const colors = { success: 'bg-emerald-600', error: 'bg-rose-600', info: 'bg-slate-800' };
             const el = document.createElement('div');
-            el.className = `toast-anim ${colors[type] || colors.success} text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg max-w-xs sm:max-w-sm`;
+            el.className = `toast-anim pointer-events-auto ${colors[type] || colors.success} text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg max-w-xs sm:max-w-sm`;
             el.textContent = message;
             container.appendChild(el);
             setTimeout(() => {
@@ -622,19 +653,6 @@
             if (count >= total) return `<span class="px-2 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Lunas ${count}/${total}</span>`;
             if (count === 0) return '<span class="px-2 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">Belum Bayar</span>';
             return `<span class="px-2 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">${count}/${total} Bulan</span>`;
-        }
-
-        function getBulanIniRef() {
-            const now = new Date();
-            return { year: now.getFullYear(), month: now.getMonth() };
-        }
-
-        let statRef = null;   // null = bulan berjalan; selain itu {year, month} pilihan pengguna
-
-        function getStatRef() {
-            if (statRef) return statRef;
-            const now = new Date();
-            return { year: now.getFullYear(), month: now.getMonth() };
         }
 
         function isLunasBulanIni(santri) {
@@ -691,9 +709,8 @@
         }
 
         function getAwalMingguIni() {
-            // Periode "minggu ini" dihitung sejak hari Rabu s.d. Selasa malam minggu berikutnya.
             const now = new Date();
-            const day = now.getDay(); // 0=Minggu,1=Senin,2=Selasa,3=Rabu,...
+            const day = now.getDay();
             const diffToWednesday = (day - 3 + 7) % 7;
             const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToWednesday);
             start.setHours(0, 0, 0, 0);
@@ -793,7 +810,7 @@
                         <p class="text-xs text-slate-400">NIS: ${escapeHtml(e.santri.nis)} &middot; ${escapeHtml(MONTHS_FULL[e.bulanIdx])} ${e.year}${e.cicilanKe ? ' &middot; <span class="text-amber-700 font-semibold">Cicilan ke-' + e.cicilanKe + '</span>' : ''}</p>
                     </div>
                     <div class="text-right shrink-0">
-                        <p class="text-xs text-slate-500">${tgl}</p>
+                        <p class="text-xs text-slate-500">${escapeHtml(tgl)}</p>
                         ${e.jumlah ? `<p class="text-xs font-medium text-emerald-600">${formatRupiah(e.jumlah)}</p>` : ''}
                     </div>`;
                 container.appendChild(div);
@@ -885,9 +902,17 @@
             const cardList = document.getElementById('santriCardList');
             const emptyMessage = document.getElementById('emptyMessage');
             const emptyText = document.getElementById('emptyMessageText');
+            const summaryEl = document.getElementById('filterSummaryText');
 
             tbody.innerHTML = '';
             cardList.innerHTML = '';
+
+            if (summaryEl) {
+                const yearDesc = selectedYears === 'semua'
+                    ? 'Semua Tahun'
+                    : (selectedYears.length === 1 ? `Tahun ${selectedYears[0]}` : `${selectedYears.length} Tahun`);
+                summaryEl.textContent = `${list.length} dari ${allSantriData.length} santri ditampilkan \u00b7 ${yearDesc}`;
+            }
 
             if (!list || list.length === 0) {
                 emptyText.textContent = allSantriData.length === 0
@@ -913,6 +938,10 @@
                 const index = start + i;
                 const count = countLunas(santri, selectedYears);
                 const total = totalBulan(santri, selectedYears);
+                const tglMasukTxt = santri.tanggal_masuk ? formatTanggalID(santri.tanggal_masuk) : null;
+                const tglKeluarTxt = santri.tahun_keluar ? formatTanggalID(santri.tahun_keluar) : null;
+                const lamaTxt = lamaMondokLabel(santri);
+                const keluarBadge = keluarStatusBadgeHtml(santri);
 
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50/80 transition';
@@ -922,20 +951,20 @@
                     <td class="p-3 font-semibold text-slate-800">${escapeHtml(santri.nama)}</td>
                     <td class="p-3 text-slate-600">${santri.alamat ? escapeHtml(santri.alamat) : '<span class="text-slate-300">-</span>'}</td>
                     <td class="p-3 text-slate-600 whitespace-nowrap align-top">
-                        ${santri.tanggal_masuk ? formatTanggalID(santri.tanggal_masuk) : '<span class="text-slate-300">-</span>'}
-                        ${lamaMondokLabel(santri) && !santri.tahun_keluar ? `<br><span class="text-[10px] text-slate-400">${escapeHtml(lamaMondokLabel(santri))}</span>` : ''}
+                        ${tglMasukTxt ? escapeHtml(tglMasukTxt) : '<span class="text-slate-300">-</span>'}
+                        ${lamaTxt && !santri.tahun_keluar ? `<br><span class="text-[10px] text-slate-400">${escapeHtml(lamaTxt)}</span>` : ''}
                     </td>
                     <td class="p-3 text-slate-600 whitespace-nowrap align-top">
-                        ${santri.tahun_keluar ? formatTanggalID(santri.tahun_keluar) : '<span class="text-slate-300">-</span>'}
-                        ${santri.tahun_keluar && lamaMondokLabel(santri) ? `<br><span class="text-[10px] text-slate-400">${escapeHtml(lamaMondokLabel(santri))}</span>` : ''}
-                        ${keluarStatusBadgeHtml(santri) ? `<br>${keluarStatusBadgeHtml(santri)}` : ''}
+                        ${tglKeluarTxt ? escapeHtml(tglKeluarTxt) : '<span class="text-slate-300">-</span>'}
+                        ${santri.tahun_keluar && lamaTxt ? `<br><span class="text-[10px] text-slate-400">${escapeHtml(lamaTxt)}</span>` : ''}
+                        ${keluarBadge ? `<br>${keluarBadge}` : ''}
                     </td>
                     <td class="p-3 text-slate-600 max-w-[160px] truncate" title="${escapeHtml(santri.keterangan || '')}">${santri.keterangan ? escapeHtml(santri.keterangan) : '<span class="text-slate-300">-</span>'}</td>
                     <td class="p-3">${aktifBadgeHtml(santri.aktif)}</td>
                     <td class="p-3">
                         <div class="flex items-center gap-2 flex-wrap">
                             ${statusBayarBadgeHtml(count, total)}
-                            <button onclick="openDetailModal(${santri.id})" class="text-[#0E5C52] text-xs font-semibold hover:underline">Lihat Detail</button>
+                            <button type="button" data-detail-id="${santri.id}" class="text-[#0E5C52] text-xs font-semibold hover:underline">Lihat Detail</button>
                         </div>
                     </td>
                 `;
@@ -949,21 +978,28 @@
                             <p class="font-bold text-slate-800">${escapeHtml(santri.nama)}</p>
                             <p class="text-xs text-slate-500 font-mono mt-0.5">NIS: ${escapeHtml(santri.nis)}</p>
                             <p class="text-xs text-slate-500 mt-0.5">${santri.alamat ? escapeHtml(santri.alamat) : '<span class="text-slate-300">Alamat belum diisi</span>'}</p>
-                            ${(santri.tanggal_masuk || santri.tahun_keluar) ? `<p class="text-xs text-slate-400 mt-0.5">${santri.tanggal_masuk ? 'Masuk: ' + formatTanggalID(santri.tanggal_masuk) : ''}${santri.tanggal_masuk && santri.tahun_keluar ? ' &middot; ' : ''}${santri.tahun_keluar ? 'Keluar: ' + formatTanggalID(santri.tahun_keluar) : ''}</p>` : ''}
-                            ${lamaMondokLabel(santri) ? `<p class="text-xs text-slate-400 mt-0.5">${escapeHtml(lamaMondokLabel(santri))}</p>` : ''}
-                            ${keluarStatusBadgeHtml(santri)}
+                            ${(tglMasukTxt || tglKeluarTxt) ? `<p class="text-xs text-slate-400 mt-0.5">${tglMasukTxt ? 'Masuk: ' + escapeHtml(tglMasukTxt) : ''}${tglMasukTxt && tglKeluarTxt ? ' &middot; ' : ''}${tglKeluarTxt ? 'Keluar: ' + escapeHtml(tglKeluarTxt) : ''}</p>` : ''}
+                            ${lamaTxt ? `<p class="text-xs text-slate-400 mt-0.5">${escapeHtml(lamaTxt)}</p>` : ''}
+                            ${keluarBadge}
                             ${santri.keterangan ? `<p class="text-xs text-slate-400 mt-0.5">Ket: ${escapeHtml(santri.keterangan)}</p>` : ''}
                         </div>
                         ${aktifBadgeHtml(santri.aktif)}
                     </div>
                     <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
                         <div class="flex items-center gap-2 flex-wrap">${statusBayarBadgeHtml(count, total)}</div>
-                        <button onclick="openDetailModal(${santri.id})" class="text-[#0E5C52] text-xs font-semibold hover:underline shrink-0">Lihat Detail</button>
+                        <button type="button" data-detail-id="${santri.id}" class="text-[#0E5C52] text-xs font-semibold hover:underline shrink-0">Lihat Detail</button>
                     </div>
                 `;
                 cardList.appendChild(card);
             });
         }
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-detail-id]');
+            if (!btn) return;
+            const id = Number(btn.getAttribute('data-detail-id'));
+            if (!isNaN(id)) openDetailModal(id, btn);
+        });
 
         function sortData(list) {
             const sortBy = document.getElementById('sortSelect').value;
@@ -978,8 +1014,8 @@
                 return asc ? diff : -diff;
             };
             switch (sortBy) {
-                case 'nama_az': sorted.sort((a, b) => (a.nama || '').localeCompare(b.nama || '')); break;
-                case 'nama_za': sorted.sort((a, b) => (b.nama || '').localeCompare(a.nama || '')); break;
+                case 'nama_az': sorted.sort((a, b) => (a.nama || '').localeCompare(b.nama || '', 'id')); break;
+                case 'nama_za': sorted.sort((a, b) => (b.nama || '').localeCompare(a.nama || '', 'id')); break;
                 case 'nis': sorted.sort((a, b) => (a.nis || '').localeCompare(b.nis || '', undefined, { numeric: true })); break;
                 case 'belum_bayar': sorted.sort((a, b) => countLunas(a, selectedYears) - countLunas(b, selectedYears)); break;
                 case 'sudah_bayar': sorted.sort((a, b) => countLunas(b, selectedYears) - countLunas(a, selectedYears)); break;
@@ -990,12 +1026,12 @@
                 case 'tgl_keluar_lama': sorted.sort((a, b) => compareDate(a, b, 'tahun_keluar', true)); break;
                 case 'tgl_keluar_baru': sorted.sort((a, b) => compareDate(a, b, 'tahun_keluar', false)); break;
                 case 'lama_mondok': sorted.sort((a, b) => {
-                        const da = hitungDurasi(a.tanggal_masuk, a.tahun_keluar || null);
-                        const db = hitungDurasi(b.tanggal_masuk, b.tahun_keluar || null);
-                        const va = da ? da.tahun * 12 + da.bulan : -1;
-                        const vb = db ? db.tahun * 12 + db.bulan : -1;
-                        return vb - va;
-                    }); break;
+                    const da = hitungDurasi(a.tanggal_masuk, a.tahun_keluar || null);
+                    const db = hitungDurasi(b.tanggal_masuk, b.tahun_keluar || null);
+                    const va = da ? da.tahun * 12 + da.bulan : -1;
+                    const vb = db ? db.tahun * 12 + db.bulan : -1;
+                    return vb - va;
+                }); break;
             }
             return sorted;
         }
@@ -1044,9 +1080,10 @@
         function getFilteredSortedList() {
             const q = document.getElementById('searchInput').value.trim().toLowerCase();
             const statusFilter = document.getElementById('statusAktifFilter').value;
-            const bayarFilter = document.getElementById('statusBayarFilter') ? document.getElementById('statusBayarFilter').value : 'semua';
-            const tahunMasukFilter = document.getElementById('tahunMasukFilter') ? document.getElementById('tahunMasukFilter').value : 'semua';
-            const tahunKeluarFilterVal = document.getElementById('tahunKeluarFilter') ? document.getElementById('tahunKeluarFilter').value : 'semua';
+            const bayarFilter = document.getElementById('statusBayarFilter').value;
+            const tahunMasukFilter = document.getElementById('tahunMasukFilter').value;
+            const tahunKeluarFilterVal = document.getElementById('tahunKeluarFilter').value;
+
             let filtered = allSantriData;
             if (q) {
                 filtered = filtered.filter(s =>
@@ -1089,6 +1126,56 @@
             return sortData(filtered);
         }
 
+        function updateFilterBadge() {
+            const defaults = {
+                statusAktifFilter: 'semua',
+                statusBayarFilter: 'semua',
+                tahunMasukFilter: 'semua',
+                tahunKeluarFilter: 'semua',
+                sortSelect: 'default'
+            };
+            const currentYear = new Date().getFullYear();
+            const isDefaultYear = Array.isArray(selectedYears) && selectedYears.length === 1 && selectedYears[0] === currentYear;
+
+            let activeCount = 0;
+            Object.keys(defaults).forEach((id) => {
+                const el = document.getElementById(id);
+                if (el && el.value !== defaults[id]) activeCount++;
+            });
+            if (selectedMonths !== 'semua') activeCount++;
+            if (!isDefaultYear) activeCount++;
+            if (document.getElementById('searchInput').value.trim() !== '') activeCount++;
+
+            const badge = document.getElementById('filterActiveBadge');
+            const resetBtn = document.getElementById('resetFilterBtn');
+            if (activeCount > 0) {
+                badge.textContent = activeCount;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                if (resetBtn) resetBtn.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+                if (resetBtn) resetBtn.classList.add('hidden');
+            }
+        }
+
+        function resetAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('statusAktifFilter').value = 'semua';
+            document.getElementById('statusBayarFilter').value = 'semua';
+            document.getElementById('tahunMasukFilter').value = 'semua';
+            document.getElementById('tahunKeluarFilter').value = 'semua';
+            document.getElementById('sortSelect').value = 'default';
+            selectedMonths = 'semua';
+            selectedYears = [new Date().getFullYear()];
+            renderBulanFilterPanel();
+            updateBulanFilterLabel();
+            renderYearFilterPanel();
+            updateYearFilterLabel();
+            applyFilter();
+        }
+
         function applyFilter() {
             render(getFilteredSortedList());
             updateStats(allSantriData);
@@ -1117,33 +1204,7 @@
             setFilterPanelOpen(filterPanel.classList.contains('hidden'));
         });
 
-        function updateFilterBadge() {
-            const defaults = {
-                statusAktifFilter: 'semua',
-                statusBayarFilter: 'semua',
-                tahunMasukFilter: 'semua',
-                tahunKeluarFilter: 'semua',
-                sortSelect: 'default'
-            };
-            let activeCount = 0;
-            Object.keys(defaults).forEach((id) => {
-                const el = document.getElementById(id);
-                if (el && el.value !== defaults[id]) activeCount++;
-            });
-            if (selectedMonths !== 'semua') activeCount++;
-            if (document.getElementById('searchInput').value.trim() !== '') activeCount++;
-
-            const badge = document.getElementById('filterActiveBadge');
-            if (activeCount > 0) {
-                badge.textContent = activeCount;
-                badge.classList.remove('hidden');
-                badge.classList.add('flex');
-            } else {
-                badge.classList.add('hidden');
-                badge.classList.remove('flex');
-            }
-        }
-
+        document.getElementById('resetFilterBtn').addEventListener('click', resetAllFilters);
         document.getElementById('searchInput').addEventListener('input', applyFilter);
         document.getElementById('statusAktifFilter').addEventListener('change', applyFilter);
         document.getElementById('statusBayarFilter').addEventListener('change', applyFilter);
@@ -1153,22 +1214,36 @@
         setupFilterDropdown('bulanBelumFilterBtn', 'bulanBelumFilterPanel');
         setupFilterDropdown('yearSelectBtn', 'yearSelectPanel');
 
-        function openDetailModal(id) {
+        function openDetailModal(id, triggerEl = null) {
             detailModalSantriId = id;
+            lastDetailTrigger = triggerEl || document.activeElement;
             detailModalYear = (selectedYears === 'semua' || !selectedYears.length) ? new Date().getFullYear() : selectedYears[0];
             document.getElementById('detailYearSelect').value = detailModalYear;
             renderDetailModal();
             document.getElementById('detailModalBackdrop').classList.remove('hidden');
+            document.getElementById('closeDetailModalBtn').focus();
         }
 
         function closeDetailModal() {
             document.getElementById('detailModalBackdrop').classList.add('hidden');
             detailModalSantriId = null;
+            if (lastDetailTrigger && typeof lastDetailTrigger.focus === 'function') {
+                lastDetailTrigger.focus();
+                lastDetailTrigger = null;
+            }
         }
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('detailModalBackdrop').classList.contains('hidden')) {
+                closeDetailModal();
+            }
+        });
+
         document.getElementById('mingguIniToggle').addEventListener('click', () => {
-            document.getElementById('mingguIniBody').classList.toggle('hidden');
+            const body = document.getElementById('mingguIniBody');
+            const isHidden = body.classList.toggle('hidden');
             document.getElementById('mingguIniChevron').classList.toggle('rotate-180');
+            document.getElementById('mingguIniToggle').setAttribute('aria-expanded', String(!isHidden));
         });
 
         document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
@@ -1198,11 +1273,13 @@
                 const st = statusBulan(item);
                 const [box, txt, label] = STYLE[st];
                 const sisa = sisaTagihan(item);
+                const cicilanNote = item.cicilan.length > 1 ? `<p class="text-[10px] text-slate-500">${item.cicilan.length}x cicilan</p>` : '';
                 return `
                     <div class="rounded-xl border ${box} p-3 text-center">
                         <p class="text-xs font-semibold text-slate-500">${m}</p>
                         <p class="mt-1 text-sm font-bold ${txt}">${label}</p>
                         ${st === 'sebagian' && item.tagihan ? `<p class="mt-0.5 text-[11px] text-slate-500">${formatRupiah(item.jumlah)} / ${formatRupiah(item.tagihan)}</p><p class="text-[10px] text-amber-700 font-semibold">Sisa ${formatRupiah(sisa)}</p>` : (item.jumlah ? `<p class="mt-0.5 text-[11px] text-slate-500">${formatRupiah(item.jumlah)}</p>` : '')}
+                        ${cicilanNote}
                         ${item.tanggal ? `<p class="text-[10px] text-slate-400">${escapeHtml(item.tanggal)}</p>` : ''}
                         ${item.ket ? `<p class="mt-0.5 text-[10px] text-slate-500 italic truncate" title="${escapeHtml(item.ket)}">${escapeHtml(item.ket)}</p>` : ''}
                     </div>
@@ -1213,7 +1290,7 @@
             const nSebagian = arr.filter(i => i.sebagian).length;
             const totalSisa = arr.reduce((s, i) => s + sisaTagihan(i), 0);
             document.getElementById('detailSummary').innerHTML = statusBayarBadgeHtml(count) +
-                `<span class="text-slate-400 text-xs ml-2">${count} dari 12 bulan lunas${nSebagian ? ' &middot; ' + nSebagian + ' sebagian' : ''}${totalSisa ? ' &middot; sisa tagihan ' + formatRupiah(totalSisa) : ''}</span>`;
+                `<span class="text-slate-400 text-xs ml-1">${count} dari 12 bulan lunas${nSebagian ? ' &middot; ' + nSebagian + ' sebagian' : ''}${totalSisa ? ' &middot; sisa tagihan ' + formatRupiah(totalSisa) : ''}</span>`;
         }
 
         function buildCsvRows(list) {
@@ -1302,7 +1379,7 @@
             .channel('public:santri_bulanan')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'santri_bulanan' }, payload => {
                 loadData();
-                if (payload.eventType === 'INSERT' && Notification.permission === "granted") {
+                if (payload.eventType === 'INSERT' && typeof Notification !== 'undefined' && Notification.permission === "granted") {
                     navigator.serviceWorker.ready.then(function (registration) {
                         registration.showNotification("Ada Data Santri Baru!", {
                             body: `${payload.new.nama} (NIS: ${payload.new.nis}) ditambahkan.`,
@@ -1319,10 +1396,10 @@
                 text.textContent = status === 'SUBSCRIBED' ? 'Live' : 'Terputus';
             });
 
-        window.onload = function () {
+        window.addEventListener('DOMContentLoaded', function () {
             populateYearSelects();
             loadData();
-        };
+        });
     </script>
 </body>
 </html>
