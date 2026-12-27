@@ -24,37 +24,6 @@
         .toast-anim { animation: toast-in .25s ease-out; }
         @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
         .modal-anim { animation: modal-in .2s ease-out; }
-
-
-        .stats-grid > div, .container > .grid.grid-cols-2 > div {
-            border-radius: 1.15rem;
-            box-shadow: 0 2px 10px rgba(15, 60, 54, .035);
-            background-image: linear-gradient(145deg, rgba(255,255,255,.98), rgba(250,252,251,.94));
-        }
-        .stats-grid > div p[id^="stat"], .container > .grid.grid-cols-2 > div p[id^="stat"] {
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -.035em;
-        }
-        #payModalBackdrop input, #payModalBackdrop select { border-radius: .8rem; }
-        #paySubmitBtn[aria-busy="true"], #submitBtn[aria-busy="true"], #editSubmitBtn[aria-busy="true"] { opacity: .72; cursor: progress; }
-        /* Smooth, accessible interaction polish */
-        :root { color-scheme: light; }
-        html { scroll-behavior: smooth; }
-        body { -webkit-tap-highlight-color: transparent; }
-        button, a, input, select, textarea { touch-action: manipulation; }
-        button, a { transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
-        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(18,105,95,.28); outline-offset: 2px; }
-        .bg-white.rounded-2xl, .bg-white.rounded-3xl { transition: box-shadow .22s ease, transform .22s ease; }
-        @media (hover:hover) and (pointer:fine) {
-            .bg-white.rounded-2xl:hover { box-shadow: 0 12px 30px rgba(15, 60, 54, .055); }
-        }
-        @media (max-width: 639px) {
-            input, select, textarea { font-size: 16px !important; }
-            button { min-height: 40px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-        }
     </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8251508113467616"
@@ -302,7 +271,7 @@
 
     <script>
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(err => console.warn('PWA tidak dapat diaktifkan:', err)));
+            navigator.serviceWorker.register('service-worker.js');
         }
 
         document.addEventListener("DOMContentLoaded", function () {

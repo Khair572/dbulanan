@@ -17,12 +17,3 @@ Sesuaikan koneksi Supabase pada halaman aplikasi sebelum deployment. Detail stru
 ## Deployment
 
 Project ini dapat disajikan sebagai website statis pada hosting yang mendukung HTML, CSS, dan JavaScript. Pastikan konfigurasi Supabase sudah sesuai sebelum digunakan.
-
-## Fitur versi pembaruan
-
-- Ekspor laporan data santri ke CSV dan Excel (.xlsx).
-- PWA menyimpan shell aplikasi agar halaman dapat dibuka kembali saat offline; data Supabase tetap memerlukan koneksi internet.
-- Cache tidak menyimpan respons API Supabase atau sesi autentikasi.
-- Penyimpanan data dan pembayaran dilindungi dari pengiriman berulang pada satu halaman.
-
-Catatan: fitur multi-admin ditunda sesuai konfirmasi pemilik proyek.
