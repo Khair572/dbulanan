@@ -140,5 +140,10 @@
             }
         });
     </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(err => console.warn('PWA tidak dapat diaktifkan:', err)));
+        }
+    </script>
 </body>
 </html>

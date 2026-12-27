@@ -176,6 +176,37 @@
                 max-width: 100%;
             }
         }
+
+
+        .stats-grid > div, .container > .grid.grid-cols-2 > div {
+            border-radius: 1.15rem;
+            box-shadow: 0 2px 10px rgba(15, 60, 54, .035);
+            background-image: linear-gradient(145deg, rgba(255,255,255,.98), rgba(250,252,251,.94));
+        }
+        .stats-grid > div p[id^="stat"], .container > .grid.grid-cols-2 > div p[id^="stat"] {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -.035em;
+        }
+        #payModalBackdrop input, #payModalBackdrop select { border-radius: .8rem; }
+        #paySubmitBtn[aria-busy="true"], #submitBtn[aria-busy="true"], #editSubmitBtn[aria-busy="true"] { opacity: .72; cursor: progress; }
+        /* Smooth, accessible interaction polish */
+        :root { color-scheme: light; }
+        html { scroll-behavior: smooth; }
+        body { -webkit-tap-highlight-color: transparent; }
+        button, a, input, select, textarea { touch-action: manipulation; }
+        button, a { transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(18,105,95,.28); outline-offset: 2px; }
+        .bg-white.rounded-2xl, .bg-white.rounded-3xl { transition: box-shadow .22s ease, transform .22s ease; }
+        @media (hover:hover) and (pointer:fine) {
+            .bg-white.rounded-2xl:hover { box-shadow: 0 12px 30px rgba(15, 60, 54, .055); }
+        }
+        @media (max-width: 639px) {
+            input, select, textarea { font-size: 16px !important; }
+            button { min-height: 40px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
     </style>
 
 <style>
@@ -785,6 +816,8 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             Download Semua Data
                         </button>
+                        <button id="downloadFilteredXlsxBtn" type="button" title="Unduh data sesuai filter dalam format Excel" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#12695F]/10 text-[#0E5C52] px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-[#12695F]/20 active:scale-[0.98] transition">Excel Terfilter</button>
+                        <button id="downloadAllXlsxBtn" type="button" title="Unduh seluruh data dalam format Excel" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#12695F]/10 text-[#0E5C52] px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-[#12695F]/20 active:scale-[0.98] transition">Excel Semua Data</button>
                         <button id="printReportBtn" title="Cetak laporan bulanan atau tahunan" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 bg-sky-100 text-sky-700 px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-sky-100 active:scale-[0.98] transition">
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                             Cetak Laporan
@@ -1013,7 +1046,7 @@
 
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('service-worker.js').catch((err) => console.log('Gagal daftar SW:', err));
+            window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(err => console.warn('PWA tidak dapat diaktifkan:', err)));
         }
 
         document.addEventListener("DOMContentLoaded", function () {
@@ -1559,54 +1592,52 @@
             return `<span class="px-2 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">${count}/${total} Bulan</span>`;
         }
 
+        let addSantriSaving = false;
         document.getElementById('santriForm').addEventListener('submit', async function (e) {
             e.preventDefault();
+            if (addSantriSaving) return;
             const btn = document.getElementById('submitBtn');
+            addSantriSaving = true;
             btn.disabled = true;
+            btn.setAttribute('aria-busy', 'true');
+            const originalLabel = btn.textContent;
             btn.textContent = 'Menyimpan...';
-
-            const nisVal = document.getElementById('nis').value.trim();
-            const namaVal = document.getElementById('nama').value.trim();
-
-            const tahunKeluarVal = document.getElementById('tahunKeluar').value.trim();
-            const newData = {
-                nis: nisVal,
-                nama: namaVal,
-                alamat: document.getElementById('alamat').value.trim() || null,
-                tanggal_masuk: document.getElementById('tanggalMasuk').value || null,
-                tahun_keluar: tahunKeluarVal || null,
-                keterangan: document.getElementById('keterangan').value.trim() || null,
-                aktif: document.getElementById('aktif').value === 'true',
-                pembayaran: {}
-            };
-
-            const { data: inserted, error } = await _supabase.from('santri_bulanan').insert([newData]).select();
-
-            if (error) {
-                const msg = error.message && error.message.toLowerCase().includes('duplicate')
-                    ? 'NIS tersebut sudah terdaftar.'
-                    : error.message;
-                toast('Gagal menyimpan data: ' + msg, 'error');
-            } else {
+            try {
+                const nisVal = document.getElementById('nis').value.trim();
+                const namaVal = document.getElementById('nama').value.trim();
+                const tahunKeluarVal = document.getElementById('tahunKeluar').value.trim();
+                const newData = {
+                    nis: nisVal, nama: namaVal,
+                    alamat: document.getElementById('alamat').value.trim() || null,
+                    tanggal_masuk: document.getElementById('tanggalMasuk').value || null,
+                    tahun_keluar: tahunKeluarVal || null,
+                    keterangan: document.getElementById('keterangan').value.trim() || null,
+                    aktif: document.getElementById('aktif').value === 'true', pembayaran: {}
+                };
+                const { data: inserted, error } = await _supabase.from('santri_bulanan').insert([newData]).select();
+                if (error) {
+                    const msg = error.message && error.message.toLowerCase().includes('duplicate') ? 'NIS tersebut sudah terdaftar.' : error.message;
+                    toast('Gagal menyimpan data: ' + msg, 'error');
+                    return;
+                }
                 toast('Data santri berhasil disimpan!');
                 writeLog('tambah', inserted && inserted[0] ? inserted[0] : { nis: nisVal, nama: namaVal }, { nis: nisVal, nama: namaVal });
-
-                if (Notification.permission === "granted") {
-                    navigator.serviceWorker.ready.then(function (registration) {
-                        registration.showNotification("Data Santri Baru Tersimpan", {
-                            body: `${namaVal} (NIS: ${nisVal}) berhasil ditambahkan.`,
-                            icon: "icon.png"
-                        });
-                    });
+                if (Notification.permission === 'granted' && 'serviceWorker' in navigator) {
+                    navigator.serviceWorker.ready.then(reg => reg.showNotification('Data Santri Baru Tersimpan', { body: `${namaVal} (NIS: ${nisVal}) berhasil ditambahkan.`, icon: 'icon.png' })).catch(() => {});
                 }
-
-                document.getElementById('santriForm').reset();
+                this.reset();
                 document.getElementById('aktif').value = 'true';
                 document.getElementById('tahunKeluar').value = '';
+                loadData();
+            } catch (err) {
+                console.error('Gagal menyimpan santri:', err);
+                toast('Terjadi kendala saat menyimpan. Periksa koneksi lalu coba lagi.', 'error');
+            } finally {
+                addSantriSaving = false;
+                btn.disabled = false;
+                btn.removeAttribute('aria-busy');
+                btn.textContent = originalLabel || 'Simpan Data Santri';
             }
-
-            btn.disabled = false;
-            btn.textContent = 'Simpan Data Santri';
         });
 
         function getBulanIniRef() {
@@ -2222,6 +2253,24 @@
 
         document.getElementById('downloadFilteredCsvBtn').addEventListener('click', downloadFilteredCSV);
         document.getElementById('downloadAllCsvBtn').addEventListener('click', downloadAllCSV);
+
+        function exportXlsx(list, suffix, label) {
+            if (!list || list.length === 0) { toast('Tidak ada data untuk diunduh.', 'error'); return; }
+            if (!window.XLSX) { toast('Komponen Excel belum tersedia. Periksa koneksi internet lalu coba lagi.', 'error'); return; }
+            const headers = ['No', 'NIS', 'Nama', 'Alamat', 'Tgl Masuk', 'Tgl Keluar', 'Ket', 'Status Aktif', 'Tahun', ...MONTHS, 'Lunas (dari 12)', 'Total Bayar Tahun Ini'];
+            const rows = buildCsvRows(list);
+            const sheet = XLSX.utils.aoa_to_sheet([headers, ...rows]);
+            sheet['!cols'] = [{wch:6},{wch:16},{wch:28},{wch:30},{wch:14},{wch:14},{wch:24},{wch:14},{wch:9}, ...MONTHS.map(()=>({wch:13})), {wch:16},{wch:20}];
+            sheet['!autofilter'] = { ref: XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length,c:headers.length-1}}) };
+            const book = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(book, sheet, 'Data Santri');
+            const stamp = new Date().toISOString().slice(0,10);
+            const yearLabel = selectedYears === 'semua' ? 'semua-tahun' : selectedYears.join('+');
+            XLSX.writeFile(book, `data-bulanan-santri-${suffix}-${yearLabel}-${stamp}.xlsx`);
+            toast(`Data ${label} berhasil diekspor ke Excel (${rows.length} baris).`);
+        }
+        document.getElementById('downloadFilteredXlsxBtn').addEventListener('click', () => exportXlsx(getFilteredSortedList(), 'terfilter', 'sesuai filter'));
+        document.getElementById('downloadAllXlsxBtn').addEventListener('click', () => exportXlsx(allSantriData, 'semua-data', 'semua data'));
 
         const IMPORT_FIELD_ALIASES = {
             nis: ['nis'],
@@ -2949,87 +2998,91 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
             if (e.target === e.currentTarget) closePayModal();
         });
 
-        document.getElementById('payForm').addEventListener('submit', function (e) {
+        let paymentSaving = false;
+        document.getElementById('payForm').addEventListener('submit', async function (e) {
             e.preventDefault();
-            if (payModalId === null) return;
+            if (paymentSaving || payModalId === null) return;
             const santri = allSantriData.find(s => s.id === payModalId);
             if (!santri) return;
-
-            const mode = $('payLunas').value;
-            const ket = $('payKet').value.trim() || null;
-            let item;
-            if (mode === 'sebagian') {
-                if ($('payCicJumlah').value !== '' && !addCicilan()) return;
-                const tagihan = Number($('payTagihan').value);
-                if (!tagihan || tagihan <= 0) { toast('Isi tagihan bulan ini untuk pembayaran sebagian.', 'error'); return; }
-                if (!payCicilan.length) { toast('Tambahkan minimal satu cicilan.', 'error'); return; }
-                const total = sumCicilan(payCicilan);
-                if (total > tagihan) { toast('Total cicilan melebihi tagihan.', 'error'); return; }
-                const lunas = total === tagihan;
-                const terakhir = payCicilan.map(c => c.tanggal).filter(Boolean).sort().pop() || null;
-                item = { lunas, sebagian: !lunas, tanggal: terakhir, jumlah: total, ket, tagihan, cicilan: payCicilan.map(c => ({ ...c })) };
-            } else {
-                const lunas = mode === 'true';
-                item = {
-                    lunas, sebagian: false,
-                    tanggal: $('payTanggal').value || null,
-                    jumlah: $('payJumlah').value !== '' ? Number($('payJumlah').value) : null,
-                    ket,
-                    tagihan: Number($('payTagihan').value) > 0 ? Number($('payTagihan').value) : null,
-                    cicilan: lunas ? payCicilan.map(c => ({ ...c })) : []
-                };
-            }
-
-            const arr = getBulanDetailArray(santri, payModalYear);
-            arr[payModalMonthIndex] = item;
-            const updatedPembayaran = { ...(santri.pembayaran || {}), [payModalYear]: arr };
-
             const btn = document.getElementById('paySubmitBtn');
+            paymentSaving = true;
             btn.disabled = true;
+            btn.setAttribute('aria-busy', 'true');
+            const originalLabel = btn.textContent;
             btn.textContent = 'Menyimpan...';
-
-            _supabase.from('santri_bulanan').update({ pembayaran: updatedPembayaran }).eq('id', payModalId).then(({ error }) => {
-                btn.disabled = false;
-                btn.textContent = 'Simpan';
-                if (error) {
-                    toast('Gagal menyimpan data pembayaran: ' + error.message, 'error');
+            try {
+                const mode = $('payLunas').value;
+                const ket = $('payKet').value.trim() || null;
+                let item;
+                if (mode === 'sebagian') {
+                    if ($('payCicJumlah').value !== '' && !addCicilan()) return;
+                    const tagihan = Number($('payTagihan').value);
+                    if (!tagihan || tagihan <= 0) { toast('Isi tagihan bulan ini untuk pembayaran sebagian.', 'error'); return; }
+                    if (!payCicilan.length) { toast('Tambahkan minimal satu cicilan.', 'error'); return; }
+                    const total = sumCicilan(payCicilan);
+                    if (total > tagihan) { toast('Total cicilan melebihi tagihan.', 'error'); return; }
+                    const lunas = total === tagihan;
+                    const terakhir = payCicilan.map(c => c.tanggal).filter(Boolean).sort().pop() || null;
+                    item = { lunas, sebagian: !lunas, tanggal: terakhir, jumlah: total, ket, tagihan, cicilan: payCicilan.map(c => ({ ...c })) };
                 } else {
-                    santri.pembayaran = updatedPembayaran;
-                    writeLog('ubah_pembayaran', santri, {
-                        tahun: payModalYear,
-                        bulan: MONTHS_FULL[payModalMonthIndex],
-                        status: item.lunas ? 'Lunas' : (item.sebagian ? 'Sebagian' : 'Belum'),
-                        jumlah: item.jumlah,
-                        tagihan: item.tagihan,
-                        jumlah_cicilan: item.cicilan.length
-                    });
-                    renderDetailModal();
-                    applyFilter();
-                    toast(mode === 'sebagian' && item.lunas ? 'Cicilan melunasi tagihan, bulan ditandai Lunas.' : 'Data pembayaran berhasil disimpan!');
-                    closePayModal();
+                    const lunas = mode === 'true';
+                    item = { lunas, sebagian: false, tanggal: $('payTanggal').value || null,
+                        jumlah: $('payJumlah').value !== '' ? Number($('payJumlah').value) : null, ket,
+                        tagihan: Number($('payTagihan').value) > 0 ? Number($('payTagihan').value) : null,
+                        cicilan: lunas ? payCicilan.map(c => ({ ...c })) : [] };
                 }
-            });
+                const arr = getBulanDetailArray(santri, payModalYear);
+                arr[payModalMonthIndex] = item;
+                const updatedPembayaran = { ...(santri.pembayaran || {}), [payModalYear]: arr };
+                const { error } = await _supabase.from('santri_bulanan').update({ pembayaran: updatedPembayaran }).eq('id', payModalId);
+                if (error) { toast('Gagal menyimpan data pembayaran: ' + error.message, 'error'); return; }
+                santri.pembayaran = updatedPembayaran;
+                writeLog('ubah_pembayaran', santri, { tahun: payModalYear, bulan: MONTHS_FULL[payModalMonthIndex], status: item.lunas ? 'Lunas' : (item.sebagian ? 'Sebagian' : 'Belum'), jumlah: item.jumlah, tagihan: item.tagihan, jumlah_cicilan: item.cicilan.length });
+                renderDetailModal();
+                applyFilter();
+                toast(mode === 'sebagian' && item.lunas ? 'Cicilan melunasi tagihan, bulan ditandai Lunas.' : 'Data pembayaran berhasil disimpan!');
+                closePayModal();
+            } catch (err) {
+                console.error('Gagal menyimpan pembayaran:', err);
+                toast('Terjadi kendala saat menyimpan pembayaran. Periksa koneksi lalu coba lagi.', 'error');
+            } finally {
+                paymentSaving = false;
+                btn.disabled = false;
+                btn.removeAttribute('aria-busy');
+                btn.textContent = originalLabel || 'Simpan';
+            }
         });
 
-        function setAllBulan(id, year, value) {
+        const bulkPaymentLocks = new Set();
+        async function setAllBulan(id, year, value) {
+            const lockKey = `${id}:${year}`;
+            if (bulkPaymentLocks.has(lockKey)) return;
             const santri = allSantriData.find(s => s.id === id);
             if (!santri) return;
+            bulkPaymentLocks.add(lockKey);
+            const bulkButtons = ['markAllLunasBtn', 'markAllBelumBtn'].map(id => document.getElementById(id));
+            bulkButtons.forEach(btn => { if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); } });
             const arr = getBulanDetailArray(santri, year).map(item => value
                 ? { ...item, lunas: true, sebagian: false }
                 : (item.sebagian ? { ...item, lunas: false, sebagian: false, jumlah: null, cicilan: [] } : { ...item, lunas: false }));
             const updatedPembayaran = { ...(santri.pembayaran || {}), [year]: arr };
 
-            _supabase.from('santri_bulanan').update({ pembayaran: updatedPembayaran }).eq('id', id).then(({ error }) => {
-                if (error) {
-                    toast('Gagal mengubah status bayar: ' + error.message, 'error');
-                } else {
+            try {
+                const { error } = await _supabase.from('santri_bulanan').update({ pembayaran: updatedPembayaran }).eq('id', id);
+                if (error) toast('Gagal mengubah status bayar: ' + error.message, 'error');
+                else {
                     santri.pembayaran = updatedPembayaran;
                     writeLog('tandai_semua', santri, { tahun: year, status: value ? 'Lunas' : 'Belum' });
-                    renderDetailModal();
-                    applyFilter();
+                    renderDetailModal(); applyFilter();
                     toast(value ? `Semua bulan tahun ${year} ditandai lunas.` : `Semua bulan tahun ${year} ditandai belum bayar.`, 'info');
                 }
-            });
+            } catch (err) {
+                console.error('Gagal memperbarui pembayaran massal:', err);
+                toast('Terjadi kendala saat memperbarui pembayaran. Periksa koneksi lalu coba lagi.', 'error');
+            } finally {
+                bulkPaymentLocks.delete(lockKey);
+                bulkButtons.forEach(btn => { if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); } });
+            }
         }
 
         document.getElementById('markAllLunasBtn').addEventListener('click', () => {
@@ -3066,33 +3119,35 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
             if (e.target === e.currentTarget) closeEditModal();
         });
 
+        let editSantriSaving = false;
         document.getElementById('editForm').addEventListener('submit', async function (e) {
             e.preventDefault();
+            if (editSantriSaving) return;
             const btn = document.getElementById('editSubmitBtn');
+            editSantriSaving = true;
             btn.disabled = true;
+            btn.setAttribute('aria-busy', 'true');
+            const originalLabel = btn.textContent;
             btn.textContent = 'Menyimpan...';
-
-            const id = document.getElementById('editId').value;
-            const original = allSantriData.find(s => String(s.id) === String(id));
-            const editTahunKeluarVal = document.getElementById('editTahunKeluar').value.trim();
-            const updatedData = {
-                nis: document.getElementById('editNis').value.trim(),
-                nama: document.getElementById('editNama').value.trim(),
-                alamat: document.getElementById('editAlamat').value.trim() || null,
-                tanggal_masuk: document.getElementById('editTanggalMasuk').value || null,
-                tahun_keluar: editTahunKeluarVal || null,
-                keterangan: document.getElementById('editKeterangan').value.trim() || null,
-                aktif: document.getElementById('editAktif').value === 'true'
-            };
-
-            const { error } = await _supabase.from('santri_bulanan').update(updatedData).eq('id', id);
-
-            if (error) {
-                const msg = error.message && error.message.toLowerCase().includes('duplicate')
-                    ? 'NIS tersebut sudah dipakai santri lain.'
-                    : error.message;
-                toast('Gagal menyimpan perubahan: ' + msg, 'error');
-            } else {
+            try {
+                const id = document.getElementById('editId').value;
+                const original = allSantriData.find(s => String(s.id) === String(id));
+                const editTahunKeluarVal = document.getElementById('editTahunKeluar').value.trim();
+                const updatedData = {
+                    nis: document.getElementById('editNis').value.trim(),
+                    nama: document.getElementById('editNama').value.trim(),
+                    alamat: document.getElementById('editAlamat').value.trim() || null,
+                    tanggal_masuk: document.getElementById('editTanggalMasuk').value || null,
+                    tahun_keluar: editTahunKeluarVal || null,
+                    keterangan: document.getElementById('editKeterangan').value.trim() || null,
+                    aktif: document.getElementById('editAktif').value === 'true'
+                };
+                const { error } = await _supabase.from('santri_bulanan').update(updatedData).eq('id', id);
+                if (error) {
+                    const msg = error.message && error.message.toLowerCase().includes('duplicate') ? 'NIS tersebut sudah dipakai santri lain.' : error.message;
+                    toast('Gagal menyimpan perubahan: ' + msg, 'error');
+                    return;
+                }
                 toast('Perubahan berhasil disimpan!');
                 if (original) {
                     const FIELD_LABEL = { nis: 'NIS', nama: 'Nama', alamat: 'Alamat', tanggal_masuk: 'Tgl Masuk', tahun_keluar: 'Tgl Keluar', keterangan: 'Keterangan', aktif: 'Status Aktif' };
@@ -3100,18 +3155,21 @@ ${jenis === 'tahunan' ? '<div class="note">Keterangan: &#10003; lunas, &frac12; 
                     Object.keys(updatedData).forEach(key => {
                         const before = key === 'aktif' ? (original.aktif ? 'Aktif' : 'Tidak Aktif') : (original[key] || '');
                         const after = key === 'aktif' ? (updatedData.aktif ? 'Aktif' : 'Tidak Aktif') : (updatedData[key] || '');
-                        if (String(before) !== String(after)) {
-                            perubahan[FIELD_LABEL[key] || key] = { dari: before, ke: after };
-                        }
+                        if (String(before) !== String(after)) perubahan[FIELD_LABEL[key] || key] = { dari: before, ke: after };
                     });
                     writeLog('edit_data', { id, nis: updatedData.nis, nama: updatedData.nama }, { perubahan });
                 }
                 closeEditModal();
-                loadData();
+                await loadData();
+            } catch (err) {
+                console.error('Gagal mengubah data santri:', err);
+                toast('Terjadi kendala saat menyimpan perubahan. Periksa koneksi lalu coba lagi.', 'error');
+            } finally {
+                editSantriSaving = false;
+                btn.disabled = false;
+                btn.removeAttribute('aria-busy');
+                btn.textContent = originalLabel || 'Simpan Perubahan';
             }
-
-            btn.disabled = false;
-            btn.textContent = 'Simpan Perubahan';
         });
 
         _supabase
