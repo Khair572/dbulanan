@@ -1,7 +1,7 @@
 /* Grafik trafik pembayaran dengan pilihan periode seperti "Bayar Minggu Ini". */
 (function () {
   'use strict';
-  var preset = 'minggu', unit = 'nominal', dari = '', sampai = '', admin = false;
+  var tahun = 0, preset = 'minggu', unit = 'nominal', dari = '', sampai = '', admin = false;
   var list = [], data = [], pilih = -1, ringkas = {}, host, WARNA = '#10B981';
   var PRESET = [['hari', 'Hari ini'], ['minggu', 'Minggu ini'], ['lalu', 'Minggu lalu'], ['bulan', 'Bulan ini'], ['12', '12 minggu']];
 
@@ -19,6 +19,7 @@
     else if (preset === 'minggu') { a = w; b = tambahHari(w, 6); }
     else if (preset === 'lalu') { a = tambahHari(w, -7); b = tambahHari(w, -1); }
     else if (preset === 'bulan') { a = new Date(now.getFullYear(), now.getMonth(), 1); b = new Date(now.getFullYear(), now.getMonth() + 1, 0); }
+    else if (preset === 'tahun') { a = new Date(tahun, 0, 1); b = new Date(tahun, 11, 31); }
     else if (preset === '12') { a = tambahHari(w, -77); b = tambahHari(w, 6); }
     else return { from: dari, to: sampai };
     return { from: tglLokal(a), to: tglLokal(b) };
@@ -52,6 +53,14 @@
         : fmt(tgl(p.from)) + ' – ' + fmt(tgl(p.to), { day: 'numeric', month: 'short', year: 'numeric' })
     };
     data = out;
+    if (admin) {
+      var aktif = preset === 'tahun', pilTahun = el('tahun');
+      pilTahun.value = aktif ? String(tahun) : '';
+      pilTahun.classList.toggle('bg-[#0E5C52]', aktif);
+      pilTahun.classList.toggle('text-white', aktif);
+      pilTahun.classList.toggle('bg-slate-100', !aktif);
+      pilTahun.classList.toggle('text-slate-600', !aktif);
+    }
     if (admin) { el('from').value = p.from; el('to').value = p.to; }
     pilih = -1;
     host.querySelectorAll('[data-preset]').forEach(function (btn) {
@@ -63,17 +72,47 @@
     });
   }
 
+  function pendek(v) {
+    var bagi = v >= 1e6 ? [1e6, 'jt'] : v >= 1e3 ? [1e3, 'rb'] : [1, ''];
+    return (v / bagi[0]).toLocaleString('id-ID') + bagi[1];
+  }
+  /* Jarak antar garis skala (4 tingkat), dibulatkan ke angka yang enak dibaca. */
+  function langkah(maks) {
+    if (!maks) return unit === 'nominal' ? 500000 : 1;
+    var kasar = maks / 4, p = Math.pow(10, Math.floor(Math.log10(kasar)));
+    var pilihan = [1, 2, 2.5, 5, 10].map(function (m) { return m * p; })
+      .filter(function (v) { return v >= kasar && v % 1 === 0; });
+    return pilihan[0] || 1;
+  }
+
+  /* Daftar tahun: dari data pembayaran pertama sampai tahun depan. */
+  function isiTahun() {
+    var kini = new Date().getFullYear(), awal = kini, akhir = kini + 1;
+    getPembayaranPeriode(list, { from: '2000-01-01', to: '2100-12-31' }).forEach(function (e) {
+      var t = +String(e.tanggal).slice(0, 4);
+      awal = Math.min(awal, t);
+      akhir = Math.max(akhir, t);
+    });
+    var opsi = '<option value="" disabled>Pilih tahun</option>';
+    for (var t = akhir; t >= awal; t--) opsi += '<option value="' + t + '">' + t + '</option>';
+    el('tahun').innerHTML = opsi;
+  }
+
   function gambar() {
     var svg = host.querySelector('svg');
-    var N = data.length, W = Math.max(240, svg.clientWidth || 300), lebar = W / N;
-    var maks = Math.max.apply(null, data.map(function (d) { return d.total; })) || 1;
-    function x(i) { return lebar * i + lebar / 2; }
-    function y(v) { return 6 + (1 - v / maks) * 48; }
+    var N = data.length, W = Math.max(240, svg.clientWidth || 300), kiri = 38, lebar = (W - kiri) / N;
+    var step = langkah(Math.max.apply(null, data.map(function (d) { return d.total; }))), maks = step * 4;
+    function x(i) { return kiri + lebar * i + lebar / 2; }
+    function y(v) { return 8 + (1 - v / maks) * 96; }
     var ada = data.map(function (d, i) { return { d: d, i: i }; }).filter(function (t) { return !t.d.belum; });
-    var s = '<line x1="0" x2="' + W + '" y1="54" y2="54" stroke="currentColor" opacity=".2"/>';
+    var s = '';
+    for (var g = 0; g <= 4; g++) {
+      s += '<line x1="' + kiri + '" x2="' + W + '" y1="' + y(step * g) + '" y2="' + y(step * g) + '" stroke="currentColor" opacity=".2"/>' +
+        '<text x="' + (kiri - 6) + '" y="' + (y(step * g) + 3.5) + '" font-size="10" fill="currentColor" text-anchor="end">' + pendek(step * g) + '</text>';
+    }
     if (ada.length) {
       var titik = ada.map(function (t) { return x(t.i) + ',' + y(t.d.total); }).join(' ');
-      s += '<polygon points="' + x(ada[0].i) + ',54 ' + titik + ' ' + x(ada[ada.length - 1].i) + ',54" fill="' + WARNA + '" opacity=".14"/>' +
+      s += '<polygon points="' + x(ada[0].i) + ',104 ' + titik + ' ' + x(ada[ada.length - 1].i) + ',104" fill="' + WARNA + '" opacity=".14"/>' +
         '<polyline points="' + titik + '" fill="none" stroke="' + WARNA + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
       ada.forEach(function (t) {
         s += '<circle cx="' + x(t.i) + '" cy="' + y(t.d.total) + '" r="' + (t.i === pilih ? 4.5 : 2) + '" fill="' + WARNA + '"/>';
@@ -81,13 +120,13 @@
     }
     var label = N === 1 ? [0] : [0, Math.floor((N - 1) / 2), N - 1];
     label.filter(function (v, i) { return label.indexOf(v) === i; }).forEach(function (i) {
-      var posisi = N === 1 ? ['middle', W / 2] : i === 0 ? ['start', 0] : i === N - 1 ? ['end', W] : ['middle', x(i)];
-      s += '<text x="' + posisi[1] + '" y="68" font-size="10" fill="currentColor" text-anchor="' + posisi[0] + '">' + data[i].label + '</text>';
+      var posisi = N === 1 ? ['middle', (kiri + W) / 2] : i === 0 ? ['start', kiri] : i === N - 1 ? ['end', W] : ['middle', x(i)];
+      s += '<text x="' + posisi[1] + '" y="118" font-size="10" fill="currentColor" text-anchor="' + posisi[0] + '">' + data[i].label + '</text>';
     });
     data.forEach(function (d, i) {
-      s += '<rect data-i="' + i + '" tabindex="0" role="button" aria-label="' + d.judul + ', ' + nilai(d.total) + '" x="' + lebar * i + '" y="0" width="' + lebar + '" height="72" fill="transparent" style="cursor:pointer"/>';
+      s += '<rect data-i="' + i + '" tabindex="0" role="button" aria-label="' + d.judul + ', ' + nilai(d.total) + '" x="' + (kiri + lebar * i) + '" y="0" width="' + lebar + '" height="122" fill="transparent" style="cursor:pointer"/>';
     });
-    svg.setAttribute('viewBox', '0 0 ' + W + ' 72');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' 122');
     svg.innerHTML = s;
     var d = pilih < 0 ? null : data[pilih];
     el('total').textContent = nilai(d ? d.total : ringkas.total);
@@ -105,18 +144,19 @@
       pilihan + '</div>' +
       '<div class="flex flex-wrap gap-1.5 mt-2">' + PRESET.map(function (p) {
         return '<button type="button" data-preset="' + p[0] + '" class="px-3 py-1.5 rounded-full text-xs font-semibold transition">' + p[1] + '</button>';
-      }).join('') + '</div>' +
+      }).join('') + '<select data-k="tahun" aria-label="Pilih tahun" class="px-3 py-1.5 rounded-full text-xs font-semibold outline-none"></select></div>' +
       '<div class="grid grid-cols-2 gap-2 mt-2">' +
       '<label class="block text-[11px] text-slate-400">Dari tanggal<input type="date" data-k="from" ' + input + '></label>' +
       '<label class="block text-[11px] text-slate-400">Sampai tanggal<input type="date" data-k="to" ' + input + '></label></div>'
       : '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-500">Trafik Pembayaran</p>' + pilihan + '</div>') +
       '<p class="font-display text-2xl font-semibold text-emerald-600 mt-2" data-k="total"></p>' +
       '<p class="text-xs text-slate-400" data-k="info" aria-live="polite"></p>' +
-      '<svg class="block w-full mt-2 text-slate-400" style="height:72px"></svg></div>';
+      '<svg class="block w-full mt-2 text-slate-400" style="height:122px"></svg></div>';
 
     host.addEventListener('change', function (e) {
       var k = e.target.dataset.k;
       if (k === 'unit') unit = e.target.value;
+      else if (k === 'tahun') { tahun = +e.target.value; preset = 'tahun'; }
       else {
         var f = el('from').value, t = el('to').value;
         if (!f && !t) preset = 'minggu';
@@ -155,6 +195,7 @@
       pasang();
     }
     list = santri;
+    if (admin) isiTahun();
     hitung();
     gambar();
   };
