@@ -1,24 +1,9 @@
-/* Grafik candlestick pembayaran per minggu (Rabu–Selasa) atau per bulan. */
+/* Grafik trafik pembayaran per minggu (Rabu–Selasa) atau per bulan. */
 (function () {
   'use strict';
   var mode = 'minggu', unit = 'nominal', list = [], data = [], pilih = 11, host;
-  var N = 12, NAIK = '#38BDF8', TURUN = '#FB7185';
+  var N = 12, WARNA = '#10B981';
 
-  var css = '#candleChart .cc{background:linear-gradient(180deg,#16294d,#0c1730);border:1px solid #2b4372;border-radius:16px;padding:16px;color:#dbe7ff}' +
-    '#candleChart .cc-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}' +
-    '#candleChart h2{font-size:16px;font-weight:700;margin:0;color:#fff}' +
-    '#candleChart select{background:#1c3260;color:#dbe7ff;border:1px solid #385690;border-radius:8px;padding:6px 8px;font-size:12px}' +
-    '#candleChart svg{display:block;width:100%;margin-top:8px;touch-action:pan-y}' +
-    '#candleChart text{fill:#8ea6d1;font-size:10px}' +
-    '#candleChart rect.hit{cursor:pointer;fill:transparent;outline-offset:-2px}' +
-    '#candleChart .cc-info{font-size:12px;line-height:1.7;margin-top:8px}' +
-    '#candleChart .cc-note{font-size:11px;color:#8ea6d1;margin-top:6px}';
-
-  function pendek(v) {
-    if (v >= 1e6) return +(v / 1e6).toFixed(1) + ' jt';
-    if (v >= 1e3) return +(v / 1e3).toFixed(1) + ' rb';
-    return String(Math.round(v));
-  }
   function nilai(v) { return unit === 'nominal' ? formatRupiah(v) : v + ' transaksi'; }
 
   function periode() {
@@ -40,78 +25,56 @@
   function hitung() {
     return periode().map(function (p) {
       var entries = getPembayaranPeriode(list, { from: tglLokal(p.from), to: tglLokal(p.to) });
-      var hari = {};
-      entries.forEach(function (e) {
-        var k = String(e.tanggal).slice(0, 10);
-        hari[k] = (hari[k] || 0) + (unit === 'nominal' ? (e.jumlah || 0) : 1);
-      });
-      var v = Object.keys(hari).sort().map(function (k) { return hari[k]; }).filter(function (x) { return x > 0; });
       var f = function (d, o) { return d.toLocaleDateString('id-ID', o); };
       return {
-        label: mode === 'minggu' ? f(p.from, { day: 'numeric', month: 'short' }) : f(p.from, { month: 'short' }),
+        label: f(p.from, mode === 'minggu' ? { day: 'numeric', month: 'short' } : { month: 'short' }),
         judul: mode === 'minggu'
           ? f(p.from, { day: 'numeric', month: 'short' }) + ' – ' + f(p.to, { day: 'numeric', month: 'short', year: 'numeric' })
           : f(p.from, { month: 'long', year: 'numeric' }),
-        ada: v.length > 0,
-        o: v[0], c: v[v.length - 1],
-        h: Math.max.apply(null, v), l: Math.min.apply(null, v),
-        total: v.reduce(function (a, b) { return a + b; }, 0),
+        total: entries.reduce(function (a, e) { return a + (unit === 'nominal' ? (e.jumlah || 0) : 1); }, 0),
         n: entries.length
       };
     });
   }
 
   function gambar() {
-    var W = Math.max(280, host.querySelector('.cc').clientWidth - 34), H = 250;
-    var kiri = 42, lebar = (W - kiri) / N;
-    var maxH = Math.max.apply(null, data.map(function (d) { return d.ada ? d.h : 0; })) || 1;
-    var maxT = Math.max.apply(null, data.map(function (d) { return d.total; })) || 1;
-    function y(v) { return 10 + (1 - v / (maxH * 1.08)) * 150; }
-    var s = '';
-    for (var g = 0; g <= 4; g++) {
-      var v = maxH * g / 4;
-      if (unit !== 'nominal' && maxH < 4 && g % 4) continue;
-      s += '<line x1="' + kiri + '" x2="' + W + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#29406e"/>' +
-        '<text x="' + (kiri - 6) + '" y="' + (y(v) + 3) + '" text-anchor="end">' + pendek(v) + '</text>';
-    }
-    s += '<text x="' + (kiri - 6) + '" y="215" text-anchor="end">Total</text>';
-    data.forEach(function (d, i) {
-      var x = kiri + lebar * i + lebar / 2, b = Math.min(16, lebar * .6);
-      if (i === pilih) s += '<rect x="' + (x - lebar / 2) + '" y="4" width="' + lebar + '" height="224" rx="4" fill="#fff" opacity=".07"/>';
-      if (d.ada) {
-        var w = d.c >= d.o ? NAIK : TURUN;
-        s += '<g style="filter:drop-shadow(0 0 3px ' + w + ')"><line x1="' + x + '" x2="' + x + '" y1="' + y(d.h) + '" y2="' + y(d.l) + '" stroke="' + w + '" stroke-width="1.5"/>' +
-          '<rect x="' + (x - b / 2) + '" y="' + y(Math.max(d.o, d.c)) + '" width="' + b + '" height="' + Math.max(2, Math.abs(y(d.o) - y(d.c))) + '" rx="1.5" fill="' + w + '"/></g>';
-        var t = d.total / maxT * 45;
-        s += '<rect x="' + (x - b / 2) + '" y="' + (226 - t) + '" width="' + b + '" height="' + t + '" fill="#60A5FA" opacity=".4"/>';
-      }
-      if (lebar >= 40 || (N - 1 - i) % 2 === 0) s += '<text x="' + x + '" y="243" text-anchor="middle">' + d.label + '</text>';
-      s += '<rect class="hit" data-i="' + i + '" tabindex="0" role="button" aria-label="' + d.judul + ', total ' + nilai(d.total) + '" x="' + (x - lebar / 2) + '" y="0" width="' + lebar + '" height="' + H + '"/>';
-    });
     var svg = host.querySelector('svg');
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var W = Math.max(240, svg.clientWidth || 300), lebar = W / N;
+    var maks = Math.max.apply(null, data.map(function (d) { return d.total; })) || 1;
+    function x(i) { return lebar * i + lebar / 2; }
+    function y(v) { return 6 + (1 - v / maks) * 48; }
+    var titik = data.map(function (d, i) { return x(i) + ',' + y(d.total); }).join(' ');
+    var s = '<line x1="0" x2="' + W + '" y1="54" y2="54" stroke="currentColor" opacity=".2"/>' +
+      '<polygon points="' + x(0) + ',54 ' + titik + ' ' + x(N - 1) + ',54" fill="' + WARNA + '" opacity=".14"/>' +
+      '<polyline points="' + titik + '" fill="none" stroke="' + WARNA + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + x(pilih) + '" cy="' + y(data[pilih].total) + '" r="4" fill="' + WARNA + '"/>';
+    [[0, 'start', 0], [Math.floor(N / 2), 'middle', x(Math.floor(N / 2))], [N - 1, 'end', W]].forEach(function (a) {
+      s += '<text x="' + a[2] + '" y="68" font-size="10" fill="currentColor" text-anchor="' + a[1] + '">' + data[a[0]].label + '</text>';
+    });
+    data.forEach(function (d, i) {
+      s += '<rect class="hit" data-i="' + i + '" tabindex="0" role="button" aria-label="' + d.judul + ', ' + nilai(d.total) + '" x="' + lebar * i + '" y="0" width="' + lebar + '" height="72" fill="transparent" style="cursor:pointer"/>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' 72');
     svg.innerHTML = s;
     info();
   }
 
   function info() {
     var d = data[pilih];
-    host.querySelector('.cc-info').innerHTML = '<b>' + d.judul + '</b><br>' + (d.ada
-      ? 'Total: <b>' + nilai(d.total) + '</b> (' + d.n + ' pembayaran)<br>Hari pertama: ' + nilai(d.o) + ' · Hari terakhir: ' + nilai(d.c) +
-        '<br>Tertinggi: ' + nilai(d.h) + ' · Terendah: ' + nilai(d.l)
-      : (d.n ? d.n + ' pembayaran, nominal belum diisi.' : 'Belum ada pembayaran.'));
+    host.querySelector('[data-k=total]').textContent = nilai(d.total);
+    host.querySelector('[data-k=info]').textContent = d.judul + ' · ' + d.n + ' pembayaran';
   }
 
   function pasang() {
-    var style = document.createElement('style');
-    style.textContent = css;
-    document.head.appendChild(style);
-    host.innerHTML = '<div class="cc"><div class="cc-head"><h2>Trafik Pembayaran</h2><div>' +
-      '<select data-k="mode" aria-label="Periode"><option value="minggu">12 minggu terakhir</option><option value="bulan">12 bulan terakhir</option></select> ' +
-      '<select data-k="unit" aria-label="Satuan"><option value="nominal">Nominal (Rp)</option><option value="jumlah">Jumlah transaksi</option></select></div></div>' +
-      '<svg></svg><div class="cc-info" aria-live="polite"></div>' +
-      '<div class="cc-note"><span style="color:' + NAIK + '">■</span> Naik / tetap <span style="color:' + TURUN + '">■</span> Turun. ' +
-      'Lilin membandingkan total harian pertama dan terakhir dalam periode; sumbu menunjukkan tertinggi dan terendah. Batang bawah adalah total periode.</div></div>';
+    var pil = 'class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-[#12695F]"';
+    host.innerHTML = '<div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4">' +
+      '<p class="text-sm text-slate-500">Trafik Pembayaran</p>' +
+      '<div class="flex flex-wrap gap-1.5 mt-1.5">' +
+      '<select ' + pil + ' data-k="mode" aria-label="Periode"><option value="minggu">Per minggu</option><option value="bulan">Per bulan</option></select>' +
+      '<select ' + pil + ' data-k="unit" aria-label="Satuan"><option value="nominal">Rupiah</option><option value="jumlah">Transaksi</option></select></div>' +
+      '<p class="font-display text-2xl font-semibold text-emerald-600 mt-1.5" data-k="total"></p>' +
+      '<p class="text-xs text-slate-400" data-k="info" aria-live="polite"></p>' +
+      '<svg class="block w-full mt-2 text-slate-400" style="height:72px"></svg></div>';
     host.addEventListener('change', function (e) {
       if (e.target.dataset.k === 'mode') mode = e.target.value; else unit = e.target.value;
       pilih = N - 1;
