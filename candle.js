@@ -13,7 +13,9 @@
   function periode() {
     var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var w = getAwalMingguIni(), a, b;
-    if (preset === 'hari') { a = b = today; }
+    /* Halaman publik: Rabu s.d. Rabu depan. */
+    if (preset === 'rabu') { a = w; b = tambahHari(w, 7); }
+    else if (preset === 'hari') { a = b = today; }
     else if (preset === 'minggu') { a = w; b = tambahHari(w, 6); }
     else if (preset === 'lalu') { a = tambahHari(w, -7); b = tambahHari(w, -1); }
     else if (preset === 'bulan') { a = new Date(now.getFullYear(), now.getMonth(), 1); b = new Date(now.getFullYear(), now.getMonth() + 1, 0); }
@@ -93,19 +95,21 @@
   }
 
   function pasang() {
-    /* Pilihan periode hanya di panel admin; halaman publik selalu "Minggu ini". */
+    /* Pilihan periode hanya di panel admin; halaman publik selalu Rabu s.d. Rabu depan. */
     admin = !!document.getElementById('logoutBtn');
+    if (!admin) preset = 'rabu';
     var input = 'class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:ring-2 focus:ring-[#12695F]"';
+    var pilihan = '<select class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1 text-xs font-semibold outline-none" data-k="unit" aria-label="Satuan"><option value="nominal">Rupiah</option><option value="jumlah">Transaksi</option></select>';
     host.innerHTML = '<div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4">' +
       (admin ? '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-500">Trafik Pembayaran</p>' +
-      '<select class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1 text-xs font-semibold outline-none" data-k="unit" aria-label="Satuan"><option value="nominal">Rupiah</option><option value="jumlah">Transaksi</option></select></div>' +
+      pilihan + '</div>' +
       '<div class="flex flex-wrap gap-1.5 mt-2">' + PRESET.map(function (p) {
         return '<button type="button" data-preset="' + p[0] + '" class="px-3 py-1.5 rounded-full text-xs font-semibold transition">' + p[1] + '</button>';
       }).join('') + '</div>' +
       '<div class="grid grid-cols-2 gap-2 mt-2">' +
       '<label class="block text-[11px] text-slate-400">Dari tanggal<input type="date" data-k="from" ' + input + '></label>' +
       '<label class="block text-[11px] text-slate-400">Sampai tanggal<input type="date" data-k="to" ' + input + '></label></div>'
-      : '<p class="text-sm text-slate-500">Trafik Pembayaran Minggu Ini</p>') +
+      : '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-500">Trafik Pembayaran Rabu – Rabu</p>' + pilihan + '</div>') +
       '<p class="font-display text-2xl font-semibold text-emerald-600 mt-2" data-k="total"></p>' +
       '<p class="text-xs text-slate-400" data-k="info" aria-live="polite"></p>' +
       '<svg class="block w-full mt-2 text-slate-400" style="height:72px"></svg></div>';
