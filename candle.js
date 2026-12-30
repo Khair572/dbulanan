@@ -1,7 +1,7 @@
 /* Grafik trafik pembayaran dengan pilihan periode seperti "Bayar Minggu Ini". */
 (function () {
   'use strict';
-  var preset = 'minggu', unit = 'nominal', dari = '', sampai = '';
+  var preset = 'minggu', unit = 'nominal', dari = '', sampai = '', admin = false;
   var list = [], data = [], pilih = -1, ringkas = {}, host, WARNA = '#10B981';
   var PRESET = [['hari', 'Hari ini'], ['minggu', 'Minggu ini'], ['lalu', 'Minggu lalu'], ['bulan', 'Bulan ini'], ['12', '12 minggu']];
 
@@ -26,14 +26,14 @@
     return entries.reduce(function (t, e) { return t + (unit === 'nominal' ? (e.jumlah || 0) : 1); }, 0);
   }
 
-  /* Titik grafik: per hari, per minggu (12 minggu / rentang > 31 hari), atau per bulan (> 6 bulan). */
+  /* Titik grafik: per hari, per minggu (12 minggu / rentang > 31 hari). */
   function hitung() {
     var p = periode(), semua = getPembayaranPeriode(list, p), out = [];
     var a = tgl(p.from), akhir = tgl(p.to), hariIni = tglLokal(new Date());
     var hari = Math.round((akhir - a) / 864e5) + 1;
     var jenis = hari > 183 ? 'bulan' : (hari > 31 ? 'minggu' : 'hari');
     while (a <= akhir) {
-      var next = jenis === 'hari' ? tambahHari(a, 1) : jenis === 'minggu' ? tambahHari(a, 7) : new Date(a.getFullYear(), a.getMonth() + 1, 1);
+      var next = jenis === 'bulan' ? new Date(a.getFullYear(), a.getMonth() + 1, 1) : tambahHari(a, jenis === 'hari' ? 1 : 7);
       var from = tglLokal(a), ujung = tambahHari(next, -1), to = tglLokal(ujung > akhir ? akhir : ujung);
       var isi = semua.filter(function (e) { var s = String(e.tanggal).slice(0, 10); return s >= from && s <= to; });
       out.push({
@@ -50,9 +50,8 @@
         : fmt(tgl(p.from)) + ' – ' + fmt(tgl(p.to), { day: 'numeric', month: 'short', year: 'numeric' })
     };
     data = out;
+    if (admin) { el('from').value = p.from; el('to').value = p.to; }
     pilih = -1;
-    el('from').value = p.from;
-    el('to').value = p.to;
     host.querySelectorAll('[data-preset]').forEach(function (btn) {
       var on = btn.dataset.preset === preset;
       btn.classList.toggle('bg-[#0E5C52]', on);
@@ -94,16 +93,19 @@
   }
 
   function pasang() {
+    /* Pilihan periode hanya di panel admin; halaman publik selalu "Minggu ini". */
+    admin = !!document.getElementById('logoutBtn');
     var input = 'class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:ring-2 focus:ring-[#12695F]"';
     host.innerHTML = '<div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4">' +
-      '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-500">Trafik Pembayaran</p>' +
+      (admin ? '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-500">Trafik Pembayaran</p>' +
       '<select class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1 text-xs font-semibold outline-none" data-k="unit" aria-label="Satuan"><option value="nominal">Rupiah</option><option value="jumlah">Transaksi</option></select></div>' +
       '<div class="flex flex-wrap gap-1.5 mt-2">' + PRESET.map(function (p) {
         return '<button type="button" data-preset="' + p[0] + '" class="px-3 py-1.5 rounded-full text-xs font-semibold transition">' + p[1] + '</button>';
       }).join('') + '</div>' +
       '<div class="grid grid-cols-2 gap-2 mt-2">' +
       '<label class="block text-[11px] text-slate-400">Dari tanggal<input type="date" data-k="from" ' + input + '></label>' +
-      '<label class="block text-[11px] text-slate-400">Sampai tanggal<input type="date" data-k="to" ' + input + '></label></div>' +
+      '<label class="block text-[11px] text-slate-400">Sampai tanggal<input type="date" data-k="to" ' + input + '></label></div>'
+      : '<p class="text-sm text-slate-500">Trafik Pembayaran Minggu Ini</p>') +
       '<p class="font-display text-2xl font-semibold text-emerald-600 mt-2" data-k="total"></p>' +
       '<p class="text-xs text-slate-400" data-k="info" aria-live="polite"></p>' +
       '<svg class="block w-full mt-2 text-slate-400" style="height:72px"></svg></div>';
