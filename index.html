@@ -8,6 +8,7 @@
     <link rel="icon" href="icon.png">
     <meta name="theme-color" content="#0E5C52">
     <script src="theme.js"></script>
+    <script src="candle.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,6 +90,7 @@
             </div>
         </div>
 
+        <div id="candleChart"></div>
         <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 overflow-hidden">
             <button type="button" id="mingguIniToggle" class="w-full flex items-center gap-2 p-4 sm:p-5 text-left">
                 <div class="w-8 h-8 rounded-lg bg-[#12695F]/10 flex items-center justify-center text-[#0E5C52] shrink-0">
@@ -691,6 +693,7 @@
             document.getElementById('statBelumLunasSub').textContent = `dari ${aktifList.length} santri aktif` + (nSebagian ? ` \u00b7 ${nSebagian} sebagian` : '');
             syncStatPicker();
             renderMingguIni(list);
+            renderCandle(list);
         }
 
         function getAwalMingguIni() {
