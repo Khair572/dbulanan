@@ -109,7 +109,7 @@
       '<div class="grid grid-cols-2 gap-2 mt-2">' +
       '<label class="block text-[11px] text-slate-400">Dari tanggal<input type="date" data-k="from" ' + input + '></label>' +
       '<label class="block text-[11px] text-slate-400">Sampai tanggal<input type="date" data-k="to" ' + input + '></label></div>'
-      : '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-500">Trafik Pembayaran Rabu – Rabu</p>' + pilihan + '</div>') +
+      : '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-500">Trafik Pembayaran</p>' + pilihan + '</div>') +
       '<p class="font-display text-2xl font-semibold text-emerald-600 mt-2" data-k="total"></p>' +
       '<p class="text-xs text-slate-400" data-k="info" aria-live="polite"></p>' +
       '<svg class="block w-full mt-2 text-slate-400" style="height:72px"></svg></div>';
