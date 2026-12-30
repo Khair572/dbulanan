@@ -1,93 +1,138 @@
-/* Grafik trafik pembayaran per minggu (Rabu–Selasa) atau per bulan. */
+/* Grafik trafik pembayaran dengan pilihan periode seperti "Bayar Minggu Ini". */
 (function () {
   'use strict';
-  var mode = 'minggu', unit = 'nominal', list = [], data = [], pilih = 11, host;
-  var N = 12, WARNA = '#10B981';
+  var preset = 'minggu', unit = 'nominal', dari = '', sampai = '';
+  var list = [], data = [], pilih = -1, ringkas = {}, host, WARNA = '#10B981';
+  var PRESET = [['hari', 'Hari ini'], ['minggu', 'Minggu ini'], ['lalu', 'Minggu lalu'], ['bulan', 'Bulan ini'], ['12', '12 minggu']];
 
   function nilai(v) { return unit === 'nominal' ? formatRupiah(v) : v + ' transaksi'; }
+  function tgl(s) { return new Date(s + 'T00:00:00'); }
+  function fmt(d, o) { return d.toLocaleDateString('id-ID', o || { day: 'numeric', month: 'short' }); }
+  function el(k) { return host.querySelector('[data-k=' + k + ']'); }
 
   function periode() {
-    var out = [], now = new Date();
-    for (var i = N - 1; i >= 0; i--) {
-      var from, to;
-      if (mode === 'minggu') {
-        from = tambahHari(getAwalMingguIni(), -7 * i);
-        to = tambahHari(from, 6);
-      } else {
-        from = new Date(now.getFullYear(), now.getMonth() - i, 1);
-        to = new Date(now.getFullYear(), now.getMonth() - i + 1, 0);
-      }
-      out.push({ from: from, to: to });
-    }
-    return out;
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var w = getAwalMingguIni(), a, b;
+    if (preset === 'hari') { a = b = today; }
+    else if (preset === 'minggu') { a = w; b = tambahHari(w, 6); }
+    else if (preset === 'lalu') { a = tambahHari(w, -7); b = tambahHari(w, -1); }
+    else if (preset === 'bulan') { a = new Date(now.getFullYear(), now.getMonth(), 1); b = new Date(now.getFullYear(), now.getMonth() + 1, 0); }
+    else if (preset === '12') { a = tambahHari(w, -77); b = tambahHari(w, 6); }
+    else return { from: dari, to: sampai };
+    return { from: tglLokal(a), to: tglLokal(b) };
   }
 
+  function jumlahkan(entries) {
+    return entries.reduce(function (t, e) { return t + (unit === 'nominal' ? (e.jumlah || 0) : 1); }, 0);
+  }
+
+  /* Titik grafik: per hari, per minggu (12 minggu / rentang > 31 hari), atau per bulan (> 6 bulan). */
   function hitung() {
-    return periode().map(function (p) {
-      var entries = getPembayaranPeriode(list, { from: tglLokal(p.from), to: tglLokal(p.to) });
-      var f = function (d, o) { return d.toLocaleDateString('id-ID', o); };
-      return {
-        label: f(p.from, mode === 'minggu' ? { day: 'numeric', month: 'short' } : { month: 'short' }),
-        judul: mode === 'minggu'
-          ? f(p.from, { day: 'numeric', month: 'short' }) + ' – ' + f(p.to, { day: 'numeric', month: 'short', year: 'numeric' })
-          : f(p.from, { month: 'long', year: 'numeric' }),
-        total: entries.reduce(function (a, e) { return a + (unit === 'nominal' ? (e.jumlah || 0) : 1); }, 0),
-        n: entries.length
-      };
+    var p = periode(), semua = getPembayaranPeriode(list, p), out = [];
+    var a = tgl(p.from), akhir = tgl(p.to), hariIni = tglLokal(new Date());
+    var hari = Math.round((akhir - a) / 864e5) + 1;
+    var jenis = hari > 183 ? 'bulan' : (hari > 31 ? 'minggu' : 'hari');
+    while (a <= akhir) {
+      var next = jenis === 'hari' ? tambahHari(a, 1) : jenis === 'minggu' ? tambahHari(a, 7) : new Date(a.getFullYear(), a.getMonth() + 1, 1);
+      var from = tglLokal(a), ujung = tambahHari(next, -1), to = tglLokal(ujung > akhir ? akhir : ujung);
+      var isi = semua.filter(function (e) { var s = String(e.tanggal).slice(0, 10); return s >= from && s <= to; });
+      out.push({
+        label: jenis === 'bulan' ? fmt(a, { month: 'short', year: '2-digit' }) : fmt(a),
+        judul: from === to ? fmt(a, { weekday: 'long', day: 'numeric', month: 'short' }) : fmt(a) + ' – ' + fmt(tgl(to)),
+        total: jumlahkan(isi), n: isi.length,
+        belum: from > hariIni && !isi.length
+      });
+      a = next;
+    }
+    ringkas = {
+      total: jumlahkan(semua), n: semua.length,
+      teks: p.from === p.to ? fmt(tgl(p.from), { day: 'numeric', month: 'long', year: 'numeric' })
+        : fmt(tgl(p.from)) + ' – ' + fmt(tgl(p.to), { day: 'numeric', month: 'short', year: 'numeric' })
+    };
+    data = out;
+    pilih = -1;
+    el('from').value = p.from;
+    el('to').value = p.to;
+    host.querySelectorAll('[data-preset]').forEach(function (btn) {
+      var on = btn.dataset.preset === preset;
+      btn.classList.toggle('bg-[#0E5C52]', on);
+      btn.classList.toggle('text-white', on);
+      btn.classList.toggle('bg-slate-100', !on);
+      btn.classList.toggle('text-slate-600', !on);
     });
   }
 
   function gambar() {
     var svg = host.querySelector('svg');
-    var W = Math.max(240, svg.clientWidth || 300), lebar = W / N;
+    var N = data.length, W = Math.max(240, svg.clientWidth || 300), lebar = W / N;
     var maks = Math.max.apply(null, data.map(function (d) { return d.total; })) || 1;
     function x(i) { return lebar * i + lebar / 2; }
     function y(v) { return 6 + (1 - v / maks) * 48; }
-    var titik = data.map(function (d, i) { return x(i) + ',' + y(d.total); }).join(' ');
-    var s = '<line x1="0" x2="' + W + '" y1="54" y2="54" stroke="currentColor" opacity=".2"/>' +
-      '<polygon points="' + x(0) + ',54 ' + titik + ' ' + x(N - 1) + ',54" fill="' + WARNA + '" opacity=".14"/>' +
-      '<polyline points="' + titik + '" fill="none" stroke="' + WARNA + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
-      '<circle cx="' + x(pilih) + '" cy="' + y(data[pilih].total) + '" r="4" fill="' + WARNA + '"/>';
-    [[0, 'start', 0], [Math.floor(N / 2), 'middle', x(Math.floor(N / 2))], [N - 1, 'end', W]].forEach(function (a) {
-      s += '<text x="' + a[2] + '" y="68" font-size="10" fill="currentColor" text-anchor="' + a[1] + '">' + data[a[0]].label + '</text>';
+    var ada = data.map(function (d, i) { return { d: d, i: i }; }).filter(function (t) { return !t.d.belum; });
+    var s = '<line x1="0" x2="' + W + '" y1="54" y2="54" stroke="currentColor" opacity=".2"/>';
+    if (ada.length) {
+      var titik = ada.map(function (t) { return x(t.i) + ',' + y(t.d.total); }).join(' ');
+      s += '<polygon points="' + x(ada[0].i) + ',54 ' + titik + ' ' + x(ada[ada.length - 1].i) + ',54" fill="' + WARNA + '" opacity=".14"/>' +
+        '<polyline points="' + titik + '" fill="none" stroke="' + WARNA + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      ada.forEach(function (t) {
+        s += '<circle cx="' + x(t.i) + '" cy="' + y(t.d.total) + '" r="' + (t.i === pilih ? 4.5 : 2) + '" fill="' + WARNA + '"/>';
+      });
+    }
+    var label = N === 1 ? [0] : [0, Math.floor((N - 1) / 2), N - 1];
+    label.filter(function (v, i) { return label.indexOf(v) === i; }).forEach(function (i) {
+      var posisi = N === 1 ? ['middle', W / 2] : i === 0 ? ['start', 0] : i === N - 1 ? ['end', W] : ['middle', x(i)];
+      s += '<text x="' + posisi[1] + '" y="68" font-size="10" fill="currentColor" text-anchor="' + posisi[0] + '">' + data[i].label + '</text>';
     });
     data.forEach(function (d, i) {
-      s += '<rect class="hit" data-i="' + i + '" tabindex="0" role="button" aria-label="' + d.judul + ', ' + nilai(d.total) + '" x="' + lebar * i + '" y="0" width="' + lebar + '" height="72" fill="transparent" style="cursor:pointer"/>';
+      s += '<rect data-i="' + i + '" tabindex="0" role="button" aria-label="' + d.judul + ', ' + nilai(d.total) + '" x="' + lebar * i + '" y="0" width="' + lebar + '" height="72" fill="transparent" style="cursor:pointer"/>';
     });
     svg.setAttribute('viewBox', '0 0 ' + W + ' 72');
     svg.innerHTML = s;
-    info();
-  }
-
-  function info() {
-    var d = data[pilih];
-    host.querySelector('[data-k=total]').textContent = nilai(d.total);
-    host.querySelector('[data-k=info]').textContent = d.judul + ' · ' + d.n + ' pembayaran';
+    var d = pilih < 0 ? null : data[pilih];
+    el('total').textContent = nilai(d ? d.total : ringkas.total);
+    el('info').textContent = (d ? d.judul : ringkas.teks) + ' · ' + (d ? d.n : ringkas.n) + ' pembayaran';
   }
 
   function pasang() {
-    var pil = 'class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-[#12695F]"';
+    var input = 'class="mt-1 w-full border border-slate-200 bg-slate-50 rounded-xl px-2.5 py-1.5 text-sm text-slate-700 outline-none focus:ring-2 focus:ring-[#12695F]"';
     host.innerHTML = '<div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4">' +
-      '<p class="text-sm text-slate-500">Trafik Pembayaran</p>' +
-      '<div class="flex flex-wrap gap-1.5 mt-1.5">' +
-      '<select ' + pil + ' data-k="mode" aria-label="Periode"><option value="minggu">Per minggu</option><option value="bulan">Per bulan</option></select>' +
-      '<select ' + pil + ' data-k="unit" aria-label="Satuan"><option value="nominal">Rupiah</option><option value="jumlah">Transaksi</option></select></div>' +
-      '<p class="font-display text-2xl font-semibold text-emerald-600 mt-1.5" data-k="total"></p>' +
+      '<div class="flex items-center justify-between gap-2"><p class="text-sm text-slate-500">Trafik Pembayaran</p>' +
+      '<select class="bg-slate-100 text-slate-600 rounded-full px-2.5 py-1 text-xs font-semibold outline-none" data-k="unit" aria-label="Satuan"><option value="nominal">Rupiah</option><option value="jumlah">Transaksi</option></select></div>' +
+      '<div class="flex flex-wrap gap-1.5 mt-2">' + PRESET.map(function (p) {
+        return '<button type="button" data-preset="' + p[0] + '" class="px-3 py-1.5 rounded-full text-xs font-semibold transition">' + p[1] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="grid grid-cols-2 gap-2 mt-2">' +
+      '<label class="block text-[11px] text-slate-400">Dari tanggal<input type="date" data-k="from" ' + input + '></label>' +
+      '<label class="block text-[11px] text-slate-400">Sampai tanggal<input type="date" data-k="to" ' + input + '></label></div>' +
+      '<p class="font-display text-2xl font-semibold text-emerald-600 mt-2" data-k="total"></p>' +
       '<p class="text-xs text-slate-400" data-k="info" aria-live="polite"></p>' +
       '<svg class="block w-full mt-2 text-slate-400" style="height:72px"></svg></div>';
+
     host.addEventListener('change', function (e) {
-      if (e.target.dataset.k === 'mode') mode = e.target.value; else unit = e.target.value;
-      pilih = N - 1;
-      data = hitung();
+      var k = e.target.dataset.k;
+      if (k === 'unit') unit = e.target.value;
+      else {
+        var f = el('from').value, t = el('to').value;
+        if (!f && !t) preset = 'minggu';
+        else {
+          f = f || t; t = t || f;
+          if (f > t) { if (k === 'from') t = f; else f = t; }
+          dari = f; sampai = t; preset = 'kustom';
+        }
+      }
+      hitung();
       gambar();
     });
     function klik(e) {
-      var i = e.target.getAttribute('data-i');
-      if (i === null || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return;
-      e.preventDefault();
-      pilih = +i;
-      gambar();
-      if (e.type === 'keydown') host.querySelector('.hit[data-i="' + i + '"]').focus();
+      if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+      var btn = e.target.closest('[data-preset]'), i = e.target.getAttribute('data-i');
+      if (e.type === 'click' && btn) { preset = btn.dataset.preset; hitung(); gambar(); }
+      else if (i !== null) {
+        e.preventDefault();
+        pilih = pilih === +i ? -1 : +i; /* ketuk lagi untuk kembali ke total periode */
+        gambar();
+        if (e.type === 'keydown') host.querySelector('[data-i="' + i + '"]').focus();
+      }
     }
     host.addEventListener('click', klik);
     host.addEventListener('keydown', klik);
@@ -104,7 +149,7 @@
       pasang();
     }
     list = santri;
-    data = hitung();
+    hitung();
     gambar();
   };
 })();
