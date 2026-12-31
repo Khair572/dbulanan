@@ -103,8 +103,11 @@
 
   function gambar() {
     var svg = host.querySelector('svg');
-    var N = data.length, W = Math.max(240, svg.clientWidth || 300), kiri = 38, lebar = (W - kiri) / N;
+    var N = data.length, W = Math.max(240, svg.clientWidth || 300), kiri, lebar;
     var step = langkah(Math.max.apply(null, data.map(function (d) { return d.total; }))), maks = step * 4;
+    /* Ruang kiri mengikuti angka terpanjang supaya tidak terpotong. */
+    kiri = Math.max(38, pendek(maks).length * 7 + 10);
+    lebar = (W - kiri) / N;
     function x(i) { return kiri + lebar * i + lebar / 2; }
     function y(v) { return 8 + (1 - v / maks) * 96; }
     var ada = data.map(function (d, i) { return { d: d, i: i }; }).filter(function (t) { return !t.d.belum; });
