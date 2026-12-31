@@ -72,13 +72,16 @@
     });
   }
 
+  var IURAN = 450000; /* iuran 1 santri per bulan */
   function pendek(v) {
+    if (unit === 'nominal') return (v / 1000).toLocaleString('id-ID'); /* dalam ribuan */
     var bagi = v >= 1e6 ? [1e6, 'jt'] : v >= 1e3 ? [1e3, 'rb'] : [1, ''];
     return (v / bagi[0]).toLocaleString('id-ID') + bagi[1];
   }
   /* Jarak antar garis skala (4 tingkat), dibulatkan ke angka yang enak dibaca. */
   function langkah(maks) {
-    if (!maks) return unit === 'nominal' ? 500000 : 1;
+    if (unit === 'nominal') return Math.max(1, Math.ceil(maks / 4 / IURAN)) * IURAN;
+    if (!maks) return 1;
     var kasar = maks / 4, p = Math.pow(10, Math.floor(Math.log10(kasar)));
     var pilihan = [1, 2, 2.5, 5, 10].map(function (m) { return m * p; })
       .filter(function (v) { return v >= kasar && v % 1 === 0; });
